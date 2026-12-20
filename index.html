@@ -957,9 +957,9 @@ async function make(){
   }
   function field(label, value, strike){
     const spec = fieldAt(L, CONTENT, label, value, strike);
-    need(LABEL_ABOVE + LABEL_BELOW + spec.boxH + 3.2);
+    need(LABEL_ABOVE + LABEL_BELOW + spec.boxH + 4.6);
     y += LABEL_ABOVE;
-    y = drawField(spec, y) + 3.2;
+    y = drawField(spec, y) + 4.6;
     afterField = true;
   }
   function fieldPair(left, right){
@@ -970,11 +970,11 @@ async function make(){
     const boxH = Math.max(a.boxH, b.boxH);
     a.boxH = boxH;
     b.boxH = boxH;
-    need(LABEL_ABOVE + LABEL_BELOW + boxH + 3.2);
+    need(LABEL_ABOVE + LABEL_BELOW + boxH + 4.6);
     y += LABEL_ABOVE;
     const top = y;
     drawField(a, top);
-    y = drawField(b, top) + 3.2;
+    y = drawField(b, top) + 4.6;
     afterField = true;
   }
   function signBox(label){
@@ -992,7 +992,7 @@ async function make(){
     doc.setFontSize(15);
     doc.setTextColor(...mute);
     doc.text("✍", L + 4.2, y + 10.6);
-    y += 19.4;
+    y += 21.2;
   }
   function signRule(){
     afterField = false;
@@ -1018,13 +1018,15 @@ async function make(){
     }
   }
   function tickRow(text, isChecked, strike){
+    const lead = afterField ? 2.4 : 0;
     afterField = false;
     const size = 10.5;
     const indent = 7.4;
     setBody(size, "normal", strike ? strikeInk : ink);
     const lines = doc.splitTextToSize(text, CONTENT - indent);
     const lh = size * 0.42 + 1.7;
-    need(lines.length * lh + 1.5);
+    need(lead + lines.length * lh + 1.5);
+    if (lead && y > 18) y += lead;
     checkBox(L, y, isChecked, strike);
     lines.forEach(lineText => {
       doc.text(lineText, L + indent, y);
@@ -1346,10 +1348,10 @@ async function make(){
       const top = y;
       const leftBottom = drawAlertField(L, top, alertCol, leftLabel, leftValue);
       const rightBottom = drawAlertField(L + alertCol + alertGap, top, alertCol, rightLabel, rightValue);
-      y = Math.max(leftBottom, rightBottom) + 3.5;
+      y = Math.max(leftBottom, rightBottom) + 5.2;
     }
     function alertField(label, value){
-      y = drawAlertField(L, y, CONTENT, label, value) + 3.5;
+      y = drawAlertField(L, y, CONTENT, label, value) + 5.2;
     }
     function alertTick(text, isChecked){
       checkBox(L, y, isChecked, false);
@@ -1371,6 +1373,7 @@ async function make(){
     alertPair("Other copy holder", val("alertCopy3Name"), "Tel", val("alertCopy3Tel"));
     alertField("Usual treating hospital", val("alertHospital"));
     setBody(10.5, "bold");
+    y += 0.8;
     doc.text("Enduring Power of Guardianship", L, y + 1.2);
     y += 5.6;
     checkBox(L, y, radio("epgOption") === "2", false);
@@ -1383,11 +1386,12 @@ async function make(){
     alertPair("Enduring guardian name", val("epg1Name"), "Tel", val("epg1Phone"));
     alertPair("Joint enduring guardian", val("epg2Name"), "Tel", val("epg2Phone"));
     setBody(8, "normal", mute);
-    doc.text("Department of Health T: (08) 9222 2300  E: acp@health.wa.gov.au  W: healthywa.wa.gov.au/AdvanceCarePlanning", L, Math.min(y + 1.4, H - 16));
+    doc.text("Department of Health T: (08) 9222 2300  E: acp@health.wa.gov.au  W: healthywa.wa.gov.au/AdvanceCarePlanning", L, Math.min(y + 2.2, H - 16));
   }
 
   const total = doc.getNumberOfPages();
-  for (let p = 1; p <= total; p++) { doc.setPage(p); footer(p, total); }
+  const numbered = checked("useAlert") ? total - 1 : total;
+  for (let p = 1; p <= numbered; p++) { doc.setPage(p); footer(p, numbered); }
   const name = (val("fullName").replace(/[^a-z0-9 -]/gi, "").trim().replace(/\s+/g, "_")) || "maker";
   doc.save("Advance_Health_Directive_" + name + ".pdf");
 }
