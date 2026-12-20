@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advance Health Directive</title>
+<style>
+:root{--bg:#101827;--panel:#182337;--panel2:#202e45;--line:#34445e;--text:#edf2f8;--muted:#aebbd0;--accent:#9b9bd0;--accent2:#7779b8;--danger:#f1b6a8;--ok:#b7d7c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:22px 16px 60px}
+header{margin-bottom:20px}
+h1{font-size:25px;line-height:1.2;margin:0 0 8px}
+h2{font-size:18px;margin:0 0 14px}
+h3{font-size:15px;margin:0 0 10px}
+p{color:var(--muted);margin:6px 0 12px}
+.notice{background:#2b2630;border:1px solid #62505a;border-radius:10px;padding:12px 14px;color:#f2d8d3;margin:14px 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.date-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.7fr) minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:end}
+.date-note{margin:6px 0 0}
+.full{grid-column:1/-1}
+label{display:block;font-size:13px;color:#c5d0e0;margin:0 0 5px}
+input,textarea,select{width:100%;background:#0f1929;border:1px solid #43536d;border-radius:8px;padding:10px 11px;color:var(--text);font:inherit;min-width:0}
+select,input[type="date"]{min-height:44px;color-scheme:dark}
+input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.9;filter:invert(1)}
+.occ-other{margin-top:8px}
+textarea{min-height:82px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-color:transparent}
+.choice{display:flex;gap:9px;align-items:flex-start;padding:8px 0;color:var(--text)}
+.choice input{width:auto;margin-top:4px;accent-color:var(--accent2)}
+.sub{background:var(--panel2);border-radius:10px;padding:14px;margin-top:12px}
+.sub .sub{border:1px solid var(--line);background:#1a2740}
+.card.role-maker,.sub.role-maker{background:#1a3144;border-color:#3d6a86}
+.card.role-health,.sub.role-health{background:#17332f;border-color:#3d7a68}
+.card.role-values,.sub.role-values{background:#332818;border-color:#8a6a32}
+.card.role-treatment,.sub.role-treatment{background:#24314a;border-color:#5b74a8}
+.card.role-helper,.sub.role-helper{background:#2a2540;border-color:#6d5f9a}
+.card.role-witness,.sub.role-witness{background:#2a2540;border-color:#6d5f9a}
+.role-signer{background:#33281f;border-color:#8a6848}
+.card[class*="role-"],.sub[class*="role-"]{border-style:solid;border-width:1px;border-left-width:4px}
+.role-maker .notes{background:#163044;border-left-color:#7eb6d6}
+.role-health .notes{background:#14302c;border-left-color:#8dceb6}
+.role-values .notes{background:#2c2416;border-left-color:#e0c080}
+.role-treatment .notes{background:#1c2940;border-left-color:#9bb4e0}
+.role-helper .notes{background:#241f38;border-left-color:#b5a6e0}
+.role-maker .sub:not([class*="role-"]){background:#214056}
+.role-health .sub:not([class*="role-"]){background:#1d403a}
+.role-values .sub:not([class*="role-"]){background:#3d311c}
+.role-treatment .sub:not([class*="role-"]){background:#2b3c5c}
+.grid.role-signer{border:1px solid #8a6848;border-left-width:4px;border-radius:10px;padding:12px;margin-top:10px}
+.muted,.small{color:var(--muted);font-size:13px}
+.small{font-size:12px}
+.notes{background:#152033;border-left:3px solid var(--accent2);padding:10px 12px;margin:0 0 14px;border-radius:0 8px 8px 0}
+.notes p,.notes li{color:#d0d9e8;font-size:13px}
+.notes ul{margin:6px 0 0;padding-left:20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;background:#182337;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:20px}
+button{border:0;border-radius:9px;padding:12px 17px;font:600 14px system-ui;cursor:pointer;min-height:44px}
+.primary{background:#aaa9df;color:#11182a}
+.secondary{background:#293950;color:var(--text);border:1px solid #4c5d79}
+.hidden{display:none}
+.review{background:#1b2a22;border:1px solid #3d5c4a;border-radius:10px;padding:12px 14px;margin:14px 0;color:var(--ok)}
+.review.bad{background:#2b2630;border-color:#62505a;color:#f2d8d3}
+.review ul{margin:8px 0 0;padding-left:20px}
+.header-actions{display:flex;gap:9px;align-items:center;margin-top:12px}
+.linkbtn{display:inline-flex;align-items:center;text-decoration:none}
+.help-icon{width:42px;height:42px;padding:0;border-radius:50%;font-size:20px;font-weight:700}
+.sticky-top-nav{position:sticky;top:0;z-index:900;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:7px 12px;margin:0 0 14px;background:#101827f2;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.sticky-top-nav a,.sticky-top-nav button{font-size:12px;padding:7px 11px;border-radius:7px;white-space:nowrap;min-height:32px}
+.sticky-top-nav .help-icon{width:32px;height:32px;font-size:16px;padding:0}
+.autosave-toggle{display:flex;align-items:center;gap:7px;margin-right:auto;color:var(--text);font-size:12px;min-height:32px;cursor:pointer;white-space:nowrap}
+.autosave-toggle input{width:auto;min-height:0;margin:0;accent-color:var(--accent2)}
+.help-panel{position:fixed;z-index:1002;top:4vh;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 18px 60px #0009}
+.help-panel h2{margin:0}
+.help-panel h3{font-size:15px;margin:20px 0 6px;color:#e4e8f5}
+.help-panel p,.help-panel li{color:#d0d9e8}
+.help-panel ul{padding-left:22px}
+.help-panel li{margin:6px 0}
+.help-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.close-help{font-size:22px;padding:5px 12px}
+.help-backdrop{position:fixed;z-index:1001;inset:0;background:#050a13c9}
+.kit-link{color:#d2d0ff;font-weight:650}
+.official-resources li{margin:12px 0}
+.official-resources a{display:inline-block;margin-bottom:2px}
+.help-warning{background:#332a23;border:1px solid #79624c;border-radius:9px;padding:12px;color:#ffe0b9!important}
+.lst-row{margin-top:12px}
+.circ-fields{margin-top:8px}
+@media(max-width:650px){.grid,.grid3,.grid4{grid-template-columns:1fr}.date-row{grid-template-columns:minmax(0,1.55fr) minmax(0,.62fr) minmax(0,1.2fr) minmax(0,.78fr);gap:6px}.date-row label{font-size:12px}.date-row input,.date-row select{padding-left:6px;padding-right:4px;font-size:13px}.wrap{padding:16px 12px 45px}.card{padding:14px}.actions button{flex:1}}
+@media(max-width:480px){.sticky-top-nav{justify-content:center;gap:6px;padding:6px}.sticky-top-nav a,.sticky-top-nav button{font-size:11px;padding:7px 9px}.autosave-toggle{margin-right:0;width:100%;justify-content:center;min-height:44px;font-size:13px}}
+</style>
+</head>
+<body>
+<nav class="sticky-top-nav" aria-label="Quick links">
+  <label class="autosave-toggle" for="autosaveToggle"><input type="checkbox" id="autosaveToggle" checked> Autosave to browser</label>
+  <button class="secondary help-icon" type="button" id="helpOpen" aria-label="Open help" title="Help">?</button>
+  <a class="secondary linkbtn" href="https://www.legislation.wa.gov.au/legislation/statutes.nsf/main_mrtitle_406_homepage.html" target="_blank" rel="noopener noreferrer">Act ↗</a>
+  <a class="secondary linkbtn" href="https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_s34057.html" target="_blank" rel="noopener noreferrer">Regulations ↗</a>
+  <a class="secondary linkbtn" href="https://www.healthywa.wa.gov.au/advancehealthdirectives" target="_blank" rel="noopener noreferrer">HealthyWA AHD page ↗</a>
+</nav>
+<div class="wrap">
+<header>
+  <h1>Advance Health Directive</h1>
+  <p>Complete this assistant to prepare the Advance Health Directive form published by the WA Department of Health. That form is the prescribed form in Schedule 2 of the Guardianship and Administration Regulations 2005 (WA). Unused optional parts are crossed out so they can be initialled by hand.</p>
+  <p class="small" id="saveStatus" hidden></p>
+</header>
+<div class="notice"><strong>Important:</strong> This app prepares the prescribed form. It does not provide medical or legal advice, assess full legal capacity, or confirm that a witness is authorised. An Advance Health Directive is not valid unless it is in the form, or substantially in the form, prescribed by the regulations, unless it contains at least one treatment decision in Part 4, and unless the signing and witnessing requirements in section 110Q of the Guardianship and Administration Act 1990 (WA) are met. Signatures must be made by hand. After printing, initial every part that has been crossed out. Store and share the completed document securely. An Advance Health Directive cannot be used to register organ or tissue donation or to make decisions about voluntary assisted dying.</div>
+
+<section class="help-panel hidden" id="helpPanel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="help-head"><h2 id="helpTitle">Help – Act, regulations and the official form</h2><button class="secondary close-help" type="button" id="helpClose" aria-label="Close help">×</button></div>
+  <p class="muted">This assistant follows the Guardianship and Administration Act 1990 (WA) Part 9B, the Guardianship and Administration Regulations 2005 (WA), and the wording of the current Advance Health Directive form published by the Department of Health. That form is the prescribed form in Schedule 2.</p>
+  <p><a class="kit-link" href="https://www.healthywa.wa.gov.au/~/media/HWA/Documents/Healthy-living/End-of-life/AHD-Guide.pdf" target="_blank" rel="noopener">A Guide to Making an Advance Health Directive in Western Australia (PDF) ↗</a></p>
+  <p><a class="kit-link" href="https://www.healthywa.wa.gov.au/~/media/HWA/Documents/Healthy-living/End-of-life/Advance-Health-Directive.pdf" target="_blank" rel="noopener">Advance Health Directive form (PDF) ↗</a></p>
+  <h3>Who may make an Advance Health Directive</h3>
+  <p>A person who has reached 18 years of age and has full legal capacity may make an advance health directive (s 110P). The maker must understand the nature and effect of the directive.</p>
+  <h3>What an Advance Health Directive can contain</h3>
+  <p>An advance health directive may contain treatment decisions in respect of the maker’s future treatment (s 110P). The prescribed form also records values, health and preferences. A treatment decision is a decision to consent or refuse consent to the commencement or continuation of any treatment, including participation in medical research. Treatment includes medical, surgical and dental treatment, palliative care and life-sustaining measures.</p>
+  <h3>When it operates</h3>
+  <p>A treatment decision in an advance health directive operates only when the maker is unable to make reasonable judgments in respect of that treatment (s 110S). It generally operates only in the circumstances specified in the directive, and it does not operate if circumstances exist that the maker would not have reasonably anticipated and that would cause a reasonable person in the maker’s position to change their mind (s 110S).</p>
+  <h3>Hierarchy of treatment decision-makers</h3>
+  <p>An Advance Health Directive is first in the hierarchy. If there is no applicable directive, a health professional seeks a decision for non-urgent treatment from, in order: an enduring guardian or guardian with authority, a spouse or de facto partner, an adult son or daughter, a parent, a sibling, a primary unpaid caregiver, then another person with a close personal relationship (ss 110ZD and 110ZJ).</p>
+  <h3>Enduring guardian</h3>
+  <p>An enduring guardian cannot override a treatment decision in an Advance Health Directive, except in the limited circumstances set out in the Act. You do not have to make both documents, but making both can help if a treatment is not covered by the directive.</p>
+  <h3>Formal requirements</h3>
+  <ul>
+    <li>The instrument must be in the form, or substantially in the form, prescribed by the regulations (s 110Q; r 7; Schedule 2).</li>
+    <li>It must contain at least one treatment decision in Part 4. Option 5 in Part 4.1 is not a treatment decision.</li>
+    <li>It must be signed by the maker, or by another person in the presence of and at the direction of the maker (s 110Q).</li>
+    <li>That signature must be witnessed by 2 persons aged 18 or older. At least one witness must be authorised by law to take statutory declarations.</li>
+    <li>The witnesses must both be present when the maker signs, and when each witness signs. The maker, and any person who signed at the maker’s direction, must also be present.</li>
+    <li>An interpreter or translator who helped complete the form cannot witness the signature.</li>
+  </ul>
+  <h3>Completing the form</h3>
+  <ul>
+    <li>Parts 1, 4 and 6 must be completed. Parts 2, 3 and 5 are optional. Cross out and initial any optional part you do not complete.</li>
+    <li>Part 1 must include the date, full name, date of birth and address. Phone and email are optional but recommended.</li>
+    <li>In Part 4.1, tick only one option. If you choose Option 4, complete the life-sustaining treatment table. Extra life-sustaining treatments go on additional pages.</li>
+    <li>Once signed and witnessed, the directive cannot be altered. To change it, revoke it and make a new one.</li>
+    <li>If you sign with a mark rather than a signature, complete the marksman clause and attach it. If you used an interpreter or translator, complete the interpreter/translator statement and attach it.</li>
+  </ul>
+  <h3>Important limitation of this app</h3>
+  <p class="help-warning">The PDF follows the published Advance Health Directive form. Validity still depends on capacity, correct completion, at least one treatment decision, hand-written signatures, witnessing, and initials on crossed-out parts. A modified template may be queried. Obtain medical and legal advice if you are unsure.</p>
+  <h3>Additional official resources</h3>
+  <ul class="official-resources">
+    <li><a class="kit-link" href="https://www.healthywa.wa.gov.au/advancehealthdirectives" target="_blank" rel="noopener">HealthyWA – Advance Health Directives</a></li>
+    <li><a class="kit-link" href="https://www.wa.gov.au/organisation/department-of-justice/office-of-the-public-advocate/advance-health-directives-opa-information" target="_blank" rel="noopener">Office of the Public Advocate – Advance Health Directives</a></li>
+    <li><a class="kit-link" href="https://www.legislation.wa.gov.au/legislation/statutes.nsf/main_mrtitle_406_homepage.html" target="_blank" rel="noopener">Guardianship and Administration Act 1990 (WA)</a></li>
+    <li><a class="kit-link" href="https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_s34057.html" target="_blank" rel="noopener">Guardianship and Administration Regulations 2005 (WA)</a></li>
+    <li><a class="kit-link" href="https://www.healthywa.wa.gov.au/Articles/A_E/Advance-care-planning/FAQs" target="_blank" rel="noopener">Advance care planning FAQs</a></li>
+    <li><a class="kit-link" href="https://myhealthrecord.gov.au" target="_blank" rel="noopener">My Health Record</a></li>
+  </ul>
+  <p><strong>Department of Health Advance Care Planning Information Line:</strong> (08) 9222 2300; acp@health.wa.gov.au.</p>
+  <p><strong>Office of the Public Advocate:</strong> 1300 858 455 (advisory service); 08 9278 7300 (general enquiries); opa@justice.wa.gov.au.</p>
+</section>
+<div class="help-backdrop hidden" id="helpBackdrop"></div>
+
+<form id="ahdForm">
+<section class="card role-maker">
+  <h2>Making this Advance Health Directive</h2>
+  <div class="notes"><p>This form is for people who want to make an Advance Health Directive in Western Australia. You must be 18 years or older and have full legal capacity. Tick the box if, by making this directive, you revoke all prior Advance Health Directives made by you.</p></div>
+  <label class="choice"><input type="checkbox" id="revokePrior" checked> In making this Advance Health Directive, I revoke all prior Advance Health Directives made by me.</label>
+</section>
+
+<section class="card role-maker">
+  <h2>Part 1: My personal details</h2>
+  <div class="notes"><p>You must complete this part. You must include the date, your full name, date of birth and address. Phone number and email are optional, but it is recommended that you include at least one. If your contact details later change, the directive remains valid.</p></div>
+  <div class="date-row">
+    <div><label for="madeOn">Date this Advance Health Directive is made</label><input type="date" id="madeOn"></div>
+    <div><label for="day">Day</label><select id="day"><option value="">Day</option></select></div>
+    <div><label for="month">Month</label><select id="month"><option value="">Month</option></select></div>
+    <div><label for="year">Year</label><select id="year"><option value="">Year</option></select></div>
+  </div>
+  <p class="small date-note">Choosing a date fills the day, month and year used on the form.</p>
+  <div class="grid" style="margin-top:12px">
+    <div class="full"><label for="fullName">Full name</label><input id="fullName" autocomplete="name"></div>
+    <div><label for="dob">Date of birth</label><input type="date" id="dob"></div>
+    <div class="full"><label for="address">Address</label><textarea id="address" rows="2" autocomplete="street-address"></textarea></div>
+    <div><label for="suburb">Suburb</label><input id="suburb"></div>
+    <div><label for="state">State</label><input id="state" value="WA"></div>
+    <div><label for="postcode">Postcode</label><input id="postcode" inputmode="numeric"></div>
+    <div><label for="phone">Phone number</label><input id="phone" autocomplete="tel"></div>
+    <div><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+  </div>
+</section>
+
+<section class="card role-health">
+  <h2>Part 2: My health</h2>
+  <div class="notes"><p>You can complete some, all or none of Part 2. Cross out any part you do not want to complete. After printing, initial every crossed-out part.</p></div>
+  <label class="choice"><input type="checkbox" id="use21"> Complete Part 2.1 My major health conditions</label>
+  <div class="sub" id="part21Fields">
+    <label for="healthConditions">Please list any major health conditions below</label>
+    <textarea id="healthConditions" placeholder="Include physical and/or mental health conditions, and significant past issues if you wish."></textarea>
+  </div>
+  <label class="choice" style="margin-top:12px"><input type="checkbox" id="use22"> Complete Part 2.2 When talking with me about my health, these things are important to me</label>
+  <div class="sub" id="part22Fields">
+    <label for="talkImportant">Please describe what is important to you when talking to health professionals about your treatment</label>
+    <textarea id="talkImportant" placeholder="For example: how much detail you want, what helps you make decisions, and who you want with you."></textarea>
+  </div>
+</section>
+
+<section class="card role-values">
+  <h2>Part 3: My values and preferences</h2>
+  <div class="notes"><p>This part is not a treatment decision. It records what is important to you so that people involved in your care can understand your values. Cross out any part you do not want to complete.</p></div>
+  <label class="choice"><input type="checkbox" id="use31"> Complete Part 3.1 These things are important to me</label>
+  <div class="sub" id="part31Fields">
+    <label for="livingWell">Please describe what ‘living well’ means to you now and into the future</label>
+    <textarea id="livingWell"></textarea>
+    <p class="muted" style="margin-top:10px">Tick which boxes are important for you.</p>
+    <div id="livingWellBoxes"></div>
+  </div>
+  <label class="choice" style="margin-top:12px"><input type="checkbox" id="use32"> Complete Part 3.2 These are things that worry me when I think about my future health</label>
+  <div class="sub" id="part32Fields">
+    <label for="worries">Please describe any worries you have about the outcomes of future illness or injury</label>
+    <textarea id="worries"></textarea>
+  </div>
+  <label class="choice" style="margin-top:12px"><input type="checkbox" id="use33"> Complete Part 3.3 When I am nearing death, this is where I would like to be</label>
+  <div class="sub" id="part33Fields">
+    <label class="choice"><input type="radio" name="deathPlace" value="home"> I want to be at home – where I am living at the time</label>
+    <label class="choice"><input type="radio" name="deathPlace" value="notHome"> I do not want to be at home – provide more details below</label>
+    <label class="choice"><input type="radio" name="deathPlace" value="noPref"> I do not have a preference – I would like to be wherever I can receive the best care for my needs at the time</label>
+    <label class="choice"><input type="radio" name="deathPlace" value="other"> Other – please specify</label>
+    <div id="deathOtherFields" class="hidden"><label for="deathPlaceOther">Other – please specify</label><input id="deathPlaceOther"></div>
+    <div style="margin-top:10px"><label for="deathPlaceDetail">Please provide more detail about your choice</label><textarea id="deathPlaceDetail"></textarea></div>
+  </div>
+  <label class="choice" style="margin-top:12px"><input type="checkbox" id="use34"> Complete Part 3.4 When I am nearing death, these things are important to me</label>
+  <div class="sub" id="part34Fields">
+    <label for="nearingDeath">Please describe what is important to you and what would comfort you when you are nearing death</label>
+    <textarea id="nearingDeath"></textarea>
+    <div id="nearingBoxes"></div>
+  </div>
+</section>
+
+<section class="card role-treatment">
+  <h2>Part 4: My Advance Health Directive treatment decisions</h2>
+  <div class="notes"><ul>
+    <li>You must make at least one treatment decision in Part 4.</li>
+    <li>A treatment decision is a decision to consent or refuse consent to starting or continuing any treatment, including medical research.</li>
+    <li>Treatment to which you consent can be provided. Treatment to which you refuse consent cannot be provided. An enduring guardian cannot override a treatment decision in this directive.</li>
+    <li>It is recommended that you discuss treatment decisions with your doctor first.</li>
+  </ul></div>
+
+  <h3>4.1 Life-sustaining treatment decisions</h3>
+  <label class="choice"><input type="checkbox" id="use41"> Complete Part 4.1</label>
+  <div id="part41Fields">
+    <p class="muted">Tick only one option. If you choose Option 4, complete the table. If you choose Option 5, you must still make at least one treatment decision in Part 4.2 or Part 4.3.</p>
+    <label class="choice"><input type="radio" name="lstOption" value="1"> Option 1 — I consent to all treatments aimed at sustaining or prolonging my life.</label>
+    <label class="choice"><input type="radio" name="lstOption" value="2"> Option 2 — I consent to all treatments aimed at sustaining or prolonging my life unless it is apparent that I am so unwell from injury or illness that there is no reasonable prospect that I will recover to the extent that I can survive without continuous life-sustaining treatments. In such a situation, I withdraw consent to life-sustaining treatments.</label>
+    <label class="choice"><input type="radio" name="lstOption" value="3"> Option 3 — I refuse consent to all treatments aimed at sustaining or prolonging my life.</label>
+    <label class="choice"><input type="radio" name="lstOption" value="4"> Option 4 — I make the following decisions about specific life-sustaining treatments as listed in the table below.</label>
+    <label class="choice"><input type="radio" name="lstOption" value="5"> Option 5 — I cannot decide at this time.</label>
+    <div class="sub" id="lstTable">
+      <p class="muted">Tick one box per row. If you choose Option B, specify the circumstances in which you consent.</p>
+      <div id="lstRows"></div>
+      <div id="extraLst"></div>
+      <button class="secondary" type="button" id="addLst" style="margin-top:12px">Add another life-sustaining treatment</button>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px">4.2 Other treatment decisions</h3>
+  <div class="notes"><p>Use Part 4.2 for other (non-life-sustaining) treatments. List the circumstances and state whether you consent or refuse consent. Cross out Part 4.2 if you do not want to complete it.</p></div>
+  <label class="choice"><input type="checkbox" id="use42"> Complete Part 4.2</label>
+  <div id="part42Fields">
+    <div id="otherDecisions"></div>
+    <button class="secondary" type="button" id="addOtherDecision" style="margin-top:12px">Add another treatment decision</button>
+  </div>
+
+  <h3 style="margin-top:18px">4.3 Medical research</h3>
+  <div class="notes"><p>Tick the circumstances in which you consent, or tick “I do not consent”. You may tick more than one consent circumstance for each activity. Cross out Part 4.3 if you do not want to complete it. If you make no research decision, Part 9E of the Act will apply.</p></div>
+  <label class="choice"><input type="checkbox" id="use43"> Complete Part 4.3</label>
+  <div id="part43Fields"></div>
+</section>
+
+<section class="card role-helper">
+  <h2>Part 5: People who helped me complete this form</h2>
+  <div class="notes"><p>You can complete some, all or none of Part 5. Cross out any part you do not want to complete.</p></div>
+  <label class="choice"><input type="checkbox" id="use51"> Complete Part 5.1 Interpreter and/or translator</label>
+  <div class="sub" id="part51Fields">
+    <p class="muted">Did you use the services of an interpreter and/or a translator when completing this form?</p>
+    <label class="choice"><input type="radio" name="langOption" value="1"> Option 1 — English is my first language – I did not need to engage an interpreter and/or translator.</label>
+    <label class="choice"><input type="radio" name="langOption" value="2"> Option 2 — English is not my first language – I engaged an interpreter and/or translator when making this Advance Health Directive and I have attached an interpreter/translator statement.</label>
+    <label class="choice"><input type="radio" name="langOption" value="3"> Option 3 — English is not my first language – I did not engage an interpreter and/or translator when making this Advance Health Directive.</label>
+    <div id="interpreterFields" class="sub hidden">
+      <h3>Interpreter/translator statement</h3>
+      <p class="muted">Your interpreter/translator should complete this statement. They cannot witness your signature. It is recommended that they are qualified and/or credentialed.</p>
+      <div class="grid">
+        <div><label for="intName">Full name of interpreter/translator</label><input id="intName"></div>
+        <div><label for="intPhone">Phone number</label><input id="intPhone"></div>
+        <div><label for="intEmail">Email</label><input id="intEmail"></div>
+        <div><label for="intAgency">Agency name (if applicable)</label><input id="intAgency"></div>
+        <div class="full"><label for="intLanguage">I interpreted/translated this Advance Health Directive to the maker in the following language</label><input id="intLanguage"></div>
+      </div>
+      <p class="muted" style="margin-top:10px">I have been certified by NAATI as (tick all that apply)</p>
+      <div id="naatiBoxes"></div>
+      <label class="choice"><input type="checkbox" id="naatiNot"> I am not certified by NAATI</label>
+      <div><label for="naatiNumber">If yes, NAATI Number</label><input id="naatiNumber"></div>
+      <p class="muted" style="margin-top:10px">I have a qualification in the following (tick all that apply)</p>
+      <label class="choice"><input type="checkbox" id="qualUniT"> Translating qualification from a university</label>
+      <label class="choice"><input type="checkbox" id="qualUniI"> Interpreting qualification from a university</label>
+      <label class="choice"><input type="checkbox" id="qualVetT"> Translating qualification from a Vocational Education and Training institution</label>
+      <label class="choice"><input type="checkbox" id="qualVetI"> Interpreting qualification from a Vocational Education and Training institution</label>
+      <label class="choice"><input type="checkbox" id="qualAiwa"> Registration with the Aboriginal Interpreting WA for languages of some Aboriginal communities</label>
+      <label class="choice"><input type="checkbox" id="qualNone"> I do not have a qualification in interpreting/translating.</label>
+      <p class="muted">I am a family member or friend of the maker of this Advance Health Directive</p>
+      <label class="choice"><input type="radio" name="intFamily" value="yes"> Yes</label>
+      <label class="choice"><input type="radio" name="intFamily" value="no"> No</label>
+      <p class="muted">Interpreting/translating took place</p>
+      <label class="choice"><input type="checkbox" id="intInPerson"> in person</label>
+      <label class="choice"><input type="checkbox" id="intRemote"> via phone/videoconference</label>
+      <p class="muted">I confirm that (tick all that apply)</p>
+      <label class="choice"><input type="checkbox" id="confSight"> I provided a true and correct sight translation of the Advance Health Directive to the individual.</label>
+      <label class="choice"><input type="checkbox" id="confWrittenAhd"> I provided a true and correct written translation of the Advance Health Directive to the individual.</label>
+      <label class="choice"><input type="checkbox" id="confWrittenMaker"> I provided a true and correct written translation of the individual’s original information and instructions.</label>
+      <label class="choice"><input type="checkbox" id="confDialogue"> I interpreted the dialogue between the individual and medical professional/legal professional/other third party about the Advance Health Directive to the best of my ability.</label>
+      <div><label for="intDate">Date of interpreter/translator signature</label><input type="date" id="intDate"></div>
+    </div>
+  </div>
+
+  <label class="choice" style="margin-top:12px"><input type="checkbox" id="use52"> Complete Part 5.2 Have you made an Enduring Power of Guardianship (EPG)?</label>
+  <div class="sub" id="part52Fields">
+    <label class="choice"><input type="radio" name="epgOption" value="1"> Option 1 — I have not made an Enduring Power of Guardianship.</label>
+    <label class="choice"><input type="radio" name="epgOption" value="2"> Option 2 — I have made an Enduring Power of Guardianship.</label>
+    <div id="epgDetailFields" class="hidden">
+      <div class="date-row">
+        <div><label for="epgMadeOn">My EPG was made on</label><input type="date" id="epgMadeOn"></div>
+        <div><label for="epgDay">Day</label><select id="epgDay"><option value="">Day</option></select></div>
+        <div><label for="epgMonth">Month</label><select id="epgMonth"><option value="">Month</option></select></div>
+        <div><label for="epgYear">Year</label><select id="epgYear"><option value="">Year</option></select></div>
+      </div>
+      <div style="margin-top:12px"><label for="epgPlace">My EPG is kept in the following place (be as specific as possible)</label><textarea id="epgPlace" rows="2"></textarea></div>
+      <div class="grid" style="margin-top:12px">
+        <div><label for="epg1Name">Enduring guardian name</label><input id="epg1Name"></div>
+        <div><label for="epg1Phone">Phone</label><input id="epg1Phone"></div>
+        <div><label for="epg2Name">Joint enduring guardian (if appointed)</label><input id="epg2Name"></div>
+        <div><label for="epg2Phone">Phone</label><input id="epg2Phone"></div>
+        <div><label for="sub1Name">Substitute enduring guardian (if any)</label><input id="sub1Name"></div>
+        <div><label for="sub1Phone">Phone</label><input id="sub1Phone"></div>
+        <div><label for="sub2Name">Other substitute enduring guardian (if more than one)</label><input id="sub2Name"></div>
+        <div><label for="sub2Phone">Phone</label><input id="sub2Phone"></div>
+      </div>
+    </div>
+  </div>
+
+  <label class="choice" style="margin-top:12px"><input type="checkbox" id="use53"> Complete Part 5.3 Medical and/or legal advice</label>
+  <div class="sub" id="part53Fields">
+    <p class="muted">Medical advice</p>
+    <label class="choice"><input type="radio" name="medAdvice" value="1"> Option 1 — I did not obtain medical advice about the making of this Advance Health Directive.</label>
+    <label class="choice"><input type="radio" name="medAdvice" value="2"> Option 2 — I did obtain medical advice about the making of this Advance Health Directive.</label>
+    <div id="medDetailFields" class="grid hidden">
+      <div><label for="medName">Name</label><input id="medName"></div>
+      <div><label for="medPhone">Phone</label><input id="medPhone"></div>
+      <div class="full"><label for="medPractice">Practice</label><input id="medPractice"></div>
+    </div>
+    <p class="muted" style="margin-top:10px">Legal advice</p>
+    <label class="choice"><input type="radio" name="legalAdvice" value="1"> Option 1 — I did not obtain legal advice about the making of this Advance Health Directive.</label>
+    <label class="choice"><input type="radio" name="legalAdvice" value="2"> Option 2 — I did obtain legal advice about the making of this Advance Health Directive.</label>
+    <div id="legalDetailFields" class="grid hidden">
+      <div><label for="legalName">Name</label><input id="legalName"></div>
+      <div><label for="legalPhone">Phone</label><input id="legalPhone"></div>
+      <div class="full"><label for="legalPractice">Practice</label><input id="legalPractice"></div>
+    </div>
+  </div>
+</section>
+
+<section class="card role-maker">
+  <h2>Part 6: Signature and witnessing</h2>
+  <div class="notes"><ul>
+    <li>You must sign this form in the presence of 2 witnesses. Both witnesses must be present when you sign, and when each witness signs.</li>
+    <li>Each witness must be 18 or older and cannot be you or the person signing for you.</li>
+    <li>At least one witness must be authorised by law to take statutory declarations. Your doctor can be a witness. An interpreter or translator who helped complete the form cannot be a witness.</li>
+    <li>If you are physically incapable of signing, another person may sign in your presence and at your direction.</li>
+    <li>If you sign with a mark rather than a signature, also complete the marksman clause. Legal advice is recommended.</li>
+  </ul></div>
+  <div class="grid">
+    <div><label for="signDate">Date of maker’s signature</label><input type="date" id="signDate"></div>
+  </div>
+  <label class="choice"><input type="checkbox" id="signedByOther"> Another person will sign in my presence and at my direction.</label>
+  <div class="grid hidden role-signer" id="directionFields">
+    <div class="full"><label for="signerName">Name of person who the maker has directed to sign</label><input id="signerName"></div>
+    <div><label for="signerDate">Date of that signature</label><input type="date" id="signerDate"></div>
+  </div>
+  <label class="choice"><input type="checkbox" id="useMarksman"> I will sign with a mark, so include the marksman clause.</label>
+  <div class="sub hidden" id="marksmanFields">
+    <p class="muted">You and your witnesses must also sign or mark Part 6. Seek legal advice if you include a marksman clause.</p>
+    <div><label for="marksmanDate">Date of mark</label><input type="date" id="marksmanDate"></div>
+  </div>
+  <div class="sub role-witness">
+    <h3>Witnessed by a person authorised to witness statutory declarations</h3>
+    <div class="grid">
+      <div><label for="w1Name">Authorised witness’s full name</label><input id="w1Name"></div>
+      <div><label for="w1Address">Authorised witness’s address</label><input id="w1Address"></div>
+      <div><label for="w1Occupation">Occupation of authorised witness</label><select id="w1Occupation"><option value="">Select occupation</option></select><input id="w1OccupationOther" class="occ-other hidden" placeholder="Occupation" aria-label="Other occupation of authorised witness"></div>
+      <div><label for="w1Date">On (date)</label><input type="date" id="w1Date"></div>
+    </div>
+  </div>
+  <div class="sub role-witness">
+    <h3>And witnessed by another person</h3>
+    <div class="grid">
+      <div><label for="w2Name">Other witness’s full name</label><input id="w2Name"></div>
+      <div><label for="w2Address">Other witness’s address</label><input id="w2Address"></div>
+      <div><label for="w2Occupation">Occupation</label><select id="w2Occupation"><option value="">Select occupation</option></select><input id="w2OccupationOther" class="occ-other hidden" placeholder="Occupation" aria-label="Other occupation of witness 2"></div>
+      <div><label for="w2Date">On (date)</label><input type="date" id="w2Date"></div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Optional Advance Health Directive Alert Card</h2>
+  <div class="notes"><p>The Alert Card is not part of the prescribed form. Completing it adds extra pages to the PDF so people can find your directive in an emergency.</p></div>
+  <label class="choice"><input type="checkbox" id="useAlert"> Include an Alert Card with this PDF</label>
+  <div id="alertFields" class="hidden">
+    <div class="grid">
+      <div><label for="alertFirst">First name</label><input id="alertFirst"></div>
+      <div><label for="alertLast">Last name</label><input id="alertLast"></div>
+      <div><label for="alertCopyFirst">Person who will have a copy – first name</label><input id="alertCopyFirst"></div>
+      <div><label for="alertCopyLast">Person who will have a copy – last name</label><input id="alertCopyLast"></div>
+      <div><label for="alertCopyPhone">Contact number</label><input id="alertCopyPhone"></div>
+      <div><label for="alertCopyRel">Relationship to me</label><input id="alertCopyRel"></div>
+      <div class="full"><label for="alertLocation">My AHD is located at</label><input id="alertLocation"></div>
+      <div><label for="alertGp">GP name</label><input id="alertGp"></div>
+      <div><label for="alertGpTel">GP tel</label><input id="alertGpTel"></div>
+      <div class="full"><label class="choice"><input type="checkbox" id="alertGpAware"> My GP is also aware of my AHD and has a copy.</label></div>
+      <div><label for="alertCopy1Name">Other person who holds a copy</label><input id="alertCopy1Name"></div>
+      <div><label for="alertCopy1Tel">Tel</label><input id="alertCopy1Tel"></div>
+      <div><label for="alertCopy2Name">Other person who holds a copy</label><input id="alertCopy2Name"></div>
+      <div><label for="alertCopy2Tel">Tel</label><input id="alertCopy2Tel"></div>
+      <div><label for="alertCopy3Name">Other person who holds a copy</label><input id="alertCopy3Name"></div>
+      <div><label for="alertCopy3Tel">Tel</label><input id="alertCopy3Tel"></div>
+      <div class="full"><label for="alertHospital">Usual treating hospital</label><input id="alertHospital"></div>
+    </div>
+  </div>
+</section>
+</form>
+
+<div class="review hidden" id="reviewBox"></div>
+<div class="actions">
+  <button class="primary" type="button" id="makePdf">Generate Advance Health Directive PDF</button>
+  <button class="secondary" type="button" id="exportJson">Export JSON</button>
+  <button class="secondary" type="button" id="importJson">Import JSON</button>
+  <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+  <button class="secondary" type="button" id="clearForm">Clear all fields</button>
+</div>
+<p class="small">The PDF follows the published Advance Health Directive form. After printing, sign and witness the document as required by section 110Q of the Act, and initial every crossed-out part. This app does not determine legal capacity or witness eligibility.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const LIVING_WELL = [
+  ["lwFamily","Spending time with family and friends"],
+  ["lwIndependent","Living independently"],
+  ["lwHomeTown","Being able to visit my home town, country of origin, or spending time on country"],
+  ["lwSelfCare","Being able to care for myself (e.g. showering, going to the toilet, feeding myself)"],
+  ["lwActive","Keeping active (e.g. playing sport, walking, swimming, gardening)"],
+  ["lwRecreation","Enjoying recreational activities, hobbies and interests (e.g. music, travel, volunteering)"],
+  ["lwReligious","Practising religious, cultural, spiritual and/or community activities (e.g. prayer, attending religious services)"],
+  ["lwCultureFood","Living according to my cultural and religious values (e.g. eating halal, kosher foods only)"],
+  ["lwWork","Working in a paid or unpaid job"]
+];
+const NEARING = [
+  ["ndPain","I do not want to be in pain, I want my symptoms managed, and I want to be as comfortable as possible.","ndPainDetail","Please provide details of what being comfortable means to you"],
+  ["ndLoved","I want to have my loved ones and/or pets around me","ndLovedDetail","Please provide details of who you would like with you"],
+  ["ndCulture","It is important to me that cultural or religious traditions are followed","ndCultureDetail","Please provide details of any specific traditions that are important for you"],
+  ["ndPastoral","I want to have access to pastoral/spiritual care","ndPastoralDetail","Please provide details of what is important for you"],
+  ["ndSurround","My surroundings are important to me (e.g. quiet, music, photographs)","ndSurroundDetail","Please provide details of what is important for you"]
+];
+const LST_CORE = [
+  ["cpr","CPR","Cardiopulmonary resuscitation"],
+  ["vent","Assisted ventilation","A machine that helps you breathe using a face mask or tube"],
+  ["hydrate","Artificial hydration","Fluids given via a tube into a vein, tissues or the stomach"],
+  ["nutrition","Artificial nutrition","A feeding tube through the nose or stomach"],
+  ["blood","Receiving blood products such as a blood transfusion",""],
+  ["antibiotics","Antibiotics","Drugs given to help fight infection, given by mouth, injection or by drip tube"]
+];
+const RESEARCH = [
+  "The administration of pharmaceuticals or placebos (inactive drug)",
+  "The use of equipment or a device",
+  "Providing health care that has not yet gained the support of a substantial number of practitioners in that field of health care",
+  "Providing health care to carry out a comparative assessment",
+  "Taking blood samples",
+  "Taking samples of tissue or fluid from the body, including the mouth, throat, nasal cavity, eyes or ears",
+  "Any non-intrusive examination of the mouth, throat, nasal cavity, eyes or ears",
+  "A non-intrusive examination of height, weight or vision",
+  "Being observed",
+  "Undertaking a survey, interview or focus group",
+  "Collecting, using or disclosing information, including personal information",
+  "Considering or evaluating samples or information taken under an activity listed above",
+  "Any other medical research not listed above"
+];
+const RESEARCH_CIRCS = [
+  ["urgent","Where I require urgent treatment to save my life, or to prevent serious damage to my health, or to prevent me suffering or continuing to suffer significant pain and distress."],
+  ["improve","Where the medical research may improve my condition or illness."],
+  ["understand","Where the medical research may not improve my condition or illness but may lead to a better understanding of my condition or illness in the future."],
+  ["noOther","Where there are no other treatment options."],
+  ["refuse","I do not consent"]
+];
+const NAATI = [
+  ["naatiRpt","Recognised practising translator"],
+  ["naatiCt","Certified translator"],
+  ["naatiRpi","Recognised practising interpreter"],
+  ["naatiCpi","Certified provisional interpreter"],
+  ["naatiCi","Certified interpreter"],
+  ["naatiCshi","Certified specialist health interpreter"],
+  ["naatiCsli","Certified specialist legal interpreter"]
+];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const OTHER_OCC = "__other__";
+const WITNESS_OCCUPATIONS = [
+  "Academic (post-secondary institution)","Accountant","Architect","Australian Consular Officer","Australian Diplomatic Officer","Bailiff","Bank manager","Chartered secretary, governance adviser or risk manager","Chemist","Chiropractor","Company auditor or liquidator","Court officer","Defence force officer","Dentist","Doctor","Electorate officer of a member of State Parliament","Engineer","Industrial organisation secretary","Insurance broker","Justice of the Peace","Landgate officer","Lawyer","Local government CEO or deputy CEO","Local government councillor","Loss adjuster","Marriage celebrant","Member of Parliament","Midwife","Minister of religion","Nurse","Optometrist","Paramedic","Patent attorney","Physiotherapist","Podiatrist","Police officer","Post office manager","Psychologist","Public notary","Public servant (Commonwealth)","Public servant (State)","Real estate agent","Settlement agent","Sheriff or deputy sheriff","Surveyor","Registered teacher","Tribunal officer","Veterinarian"
+];
+
+function fillStaticBoxes(){
+  const lw = document.getElementById("livingWellBoxes");
+  LIVING_WELL.forEach(([id, text]) => {
+    lw.insertAdjacentHTML("beforeend", `<label class="choice"><input type="checkbox" id="${id}"> ${text}</label>`);
+  });
+  const nd = document.getElementById("nearingBoxes");
+  NEARING.forEach(([id, text, detailId, detailLabel]) => {
+    nd.insertAdjacentHTML("beforeend", `<label class="choice"><input type="checkbox" id="${id}"> ${text}</label><div class="hidden" id="${id}Wrap"><label for="${detailId}">${detailLabel}</label><textarea id="${detailId}" rows="2"></textarea></div>`);
+  });
+  const naati = document.getElementById("naatiBoxes");
+  NAATI.forEach(([id, text]) => naati.insertAdjacentHTML("beforeend", `<label class="choice"><input type="checkbox" id="${id}"> ${text}</label>`));
+  const lst = document.getElementById("lstRows");
+  LST_CORE.forEach(([id, title, note]) => lst.appendChild(lstBlock(id, title, note, false)));
+  const research = document.getElementById("part43Fields");
+  RESEARCH.forEach((title, i) => {
+    const n = i + 1;
+    let html = `<div class="sub lst-row"><h3>${title}</h3>`;
+    RESEARCH_CIRCS.forEach(([key, text]) => {
+      html += `<label class="choice"><input type="checkbox" id="r${n}_${key}" data-research="${n}" data-refuse="${key === "refuse"}"> ${text}</label>`;
+    });
+    html += `</div>`;
+    research.insertAdjacentHTML("beforeend", html);
+  });
+}
+function lstBlock(id, title, note, removable){
+  const wrap = document.createElement("div");
+  wrap.className = "sub lst-row";
+  wrap.dataset.lst = id;
+  wrap.innerHTML = `<h3>${title}</h3>${note ? `<p class="muted">${note}</p>` : ""}
+    ${id.startsWith("other") ? `<label for="${id}Name">State the treatment</label><input id="${id}Name">` : ""}
+    <label class="choice"><input type="radio" name="${id}Choice" value="A"> A. I consent to this treatment in all circumstances</label>
+    <label class="choice"><input type="radio" name="${id}Choice" value="B"> B. I consent to this treatment in the following circumstances</label>
+    <div class="circ-fields hidden" id="${id}CircWrap"><label for="${id}Circ">Option B only: In which circumstances do you consent to this treatment?</label><textarea id="${id}Circ" rows="2"></textarea></div>
+    <label class="choice"><input type="radio" name="${id}Choice" value="C"> C. I refuse consent to this treatment in all circumstances</label>
+    <label class="choice"><input type="radio" name="${id}Choice" value="D"> D. I cannot decide at this time</label>
+    ${removable ? `<button class="secondary" type="button" data-remove-lst="${id}" style="margin-top:10px">Remove</button>` : ""}`;
+  wrap.querySelectorAll(`input[name="${id}Choice"]`).forEach(el => el.addEventListener("change", sync));
+  if (removable) wrap.querySelector("[data-remove-lst]").addEventListener("click", () => { wrap.remove(); scheduleAutosave(); });
+  return wrap;
+}
+function extraLstIds(){
+  return Array.from(document.querySelectorAll("[data-lst]")).map(el => el.dataset.lst).filter(id => /^other\d+$/.test(id) && Number(id.slice(5)) > 1);
+}
+function nextLstNumber(){
+  let n = 2;
+  while (document.querySelector(`[data-lst="other${n}"]`) || document.getElementById("other1Name") && n === 1) n++;
+  while (document.querySelector(`[data-lst="other${n}"]`)) n++;
+  return n;
+}
+function otherDecisionBlock(n){
+  const wrap = document.createElement("div");
+  wrap.className = "sub";
+  wrap.dataset.od = String(n);
+  wrap.innerHTML = `<h3>Other treatment decision ${n}</h3><div class="grid"><div><label for="od${n}Circ">Health circumstances</label><textarea id="od${n}Circ"></textarea></div><div><label for="od${n}Decision">My treatment decisions</label><textarea id="od${n}Decision"></textarea></div></div>${n > 1 ? `<button class="secondary" type="button" data-remove-od="${n}" style="margin-top:10px">Remove</button>` : ""}`;
+  if (n > 1) wrap.querySelector("[data-remove-od]").addEventListener("click", () => { wrap.remove(); scheduleAutosave(); });
+  return wrap;
+}
+function extraOdIds(){
+  return Array.from(document.querySelectorAll("[data-od]")).map(el => Number(el.dataset.od)).filter(n => n > 1);
+}
+function nextOdNumber(){
+  let n = 2;
+  while (document.querySelector(`[data-od="${n}"]`)) n++;
+  return n;
+}
+
+function isoToAu(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+  return m ? m[3] + "/" + m[2] + "/" + m[1] : "";
+}
+function auToIso(s){
+  const v = String(s || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);
+  if (!m) return "";
+  return m[3] + "-" + m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0");
+}
+function normalizeMonth(v){
+  const t = String(v || "").trim();
+  const named = MONTHS.find(m => m.toLowerCase() === t.toLowerCase());
+  if (named) return named;
+  if (/^\d{1,2}$/.test(t)) return MONTHS[Number(t) - 1] || "";
+  return "";
+}
+function isOccupationSelect(el){ return el && el.tagName === "SELECT" && (el.id === "w1Occupation" || el.id === "w2Occupation"); }
+function occupationText(id){
+  const el = document.getElementById(id);
+  if (!el) return "";
+  if (el.value === OTHER_OCC) return (document.getElementById(id + "Other")?.value || "").trim();
+  return (el.value || "").trim();
+}
+function val(id){
+  const el = document.getElementById(id);
+  if (!el) return "";
+  if (el.type === "date") return isoToAu(el.value);
+  if (isOccupationSelect(el)) return occupationText(id);
+  return (el.value || "").trim();
+}
+function fillOccupationSelect(el){
+  if (!el || el.options.length > 1) return;
+  WITNESS_OCCUPATIONS.forEach(name => el.appendChild(new Option(name, name)));
+  el.appendChild(new Option("Other (enter occupation)", OTHER_OCC));
+}
+function syncOccOther(id){
+  const el = document.getElementById(id);
+  const other = document.getElementById(id + "Other");
+  if (!el || !other) return;
+  const show = el.value === OTHER_OCC;
+  other.classList.toggle("hidden", !show);
+  if (!show) other.value = "";
+}
+function setOccupation(id, text){
+  const el = document.getElementById(id);
+  if (!el) return;
+  fillOccupationSelect(el);
+  const other = document.getElementById(id + "Other");
+  const value = String(text || "").trim();
+  if (!value) {
+    el.value = "";
+    if (other) { other.value = ""; other.classList.add("hidden"); }
+    return;
+  }
+  if (WITNESS_OCCUPATIONS.includes(value)) {
+    el.value = value;
+    if (other) { other.value = ""; other.classList.add("hidden"); }
+    return;
+  }
+  el.value = OTHER_OCC;
+  if (other) { other.value = value; other.classList.remove("hidden"); }
+}
+function daysInMonth(monthName, year){
+  const idx = MONTHS.indexOf(monthName);
+  if (idx < 0) return 31;
+  const y = /^\d{4}$/.test(year) ? Number(year) : 2024;
+  return new Date(y, idx + 1, 0).getDate();
+}
+function fillDayOptions(dayId, monthId, yearId){
+  const day = document.getElementById(dayId);
+  const current = day.value;
+  const max = daysInMonth(val(monthId), val(yearId));
+  day.innerHTML = `<option value="">Day</option>`;
+  for (let d = 1; d <= max; d++) day.appendChild(new Option(String(d), String(d)));
+  if (current) day.value = String(Math.min(Number(current), max));
+}
+function fillDateSelects(monthId, yearId, dayId){
+  const month = document.getElementById(monthId);
+  const year = document.getElementById(yearId);
+  if (month.options.length < 2) MONTHS.forEach(name => month.appendChild(new Option(name, name)));
+  const now = new Date().getFullYear();
+  const selected = year.value;
+  year.innerHTML = `<option value="">Year</option>`;
+  for (let y = 1990; y <= now + 1; y++) year.appendChild(new Option(String(y), String(y)));
+  if (selected && !Array.from(year.options).some(o => o.value === selected)) year.appendChild(new Option(selected, selected));
+  if (selected) year.value = selected;
+  fillDayOptions(dayId, monthId, yearId);
+}
+function partsToIso(dayId, monthId, yearId){
+  const day = val(dayId), month = val(monthId), year = val(yearId);
+  const idx = MONTHS.indexOf(month);
+  if (!day || idx < 0 || !/^\d{4}$/.test(year)) return "";
+  const d = Number(day);
+  if (d < 1 || d > daysInMonth(month, year)) return "";
+  return year + "-" + String(idx + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+}
+function applyDatePicker(pickerId, dayId, monthId, yearId){
+  const iso = document.getElementById(pickerId).value;
+  if (!iso) return;
+  const [y, m, d] = iso.split("-");
+  const year = document.getElementById(yearId);
+  if (!Array.from(year.options).some(o => o.value === y)) year.appendChild(new Option(y, y));
+  year.value = y;
+  document.getElementById(monthId).value = MONTHS[Number(m) - 1] || "";
+  fillDayOptions(dayId, monthId, yearId);
+  document.getElementById(dayId).value = String(Number(d));
+}
+function syncPickerFromParts(pickerId, dayId, monthId, yearId){
+  const iso = partsToIso(dayId, monthId, yearId);
+  if (iso) document.getElementById(pickerId).value = iso;
+}
+function applyImportedValue(el, value){
+  if (!el) return;
+  const v = String(value ?? "");
+  if (el.type === "checkbox") { el.checked = !!value; return; }
+  if (el.type === "date") { el.value = auToIso(v); return; }
+  if (el.id === "day" || el.id === "epgDay") { el.value = /^\d{1,2}$/.test(v.trim()) ? String(Number(v)) : ""; return; }
+  if (el.id === "month" || el.id === "epgMonth") { el.value = normalizeMonth(v); return; }
+  if (el.id === "year" || el.id === "epgYear") {
+    const y = v.trim();
+    if (y && !Array.from(el.options).some(o => o.value === y)) el.appendChild(new Option(y, y));
+    el.value = y;
+    return;
+  }
+  if (isOccupationSelect(el)) { setOccupation(el.id, v === OTHER_OCC ? (document.getElementById(el.id + "Other")?.value || "") : v); return; }
+  el.value = v;
+}
+function checked(id){ return !!document.getElementById(id)?.checked; }
+function radio(n){ return document.querySelector(`input[name="${n}"]:checked`)?.value || ""; }
+function addressBlock(){
+  return [val("address"), [val("suburb"), val("state"), val("postcode")].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+}
+function madeDateText(){
+  if (!val("day") || !val("month") || !val("year")) return "";
+  return val("day") + " " + val("month") + " " + val("year");
+}
+function lstItems(){
+  const items = LST_CORE.map(([id, title]) => ({ id, title, name: title, choice: radio(id + "Choice"), circ: val(id + "Circ") }));
+  const extra = [{ id:"other1", title:"Other life-sustaining treatment (1)", name: val("other1Name"), choice: radio("other1Choice"), circ: val("other1Circ") }];
+  extraLstIds().forEach(id => extra.push({ id, title: "Other life-sustaining treatment (" + id.slice(5) + ")", name: val(id + "Name"), choice: radio(id + "Choice"), circ: val(id + "Circ") }));
+  return items.concat(extra.filter(x => x.name || x.choice || x.circ || x.id === "other1"));
+}
+function otherDecisionRows(){
+  return Array.from(document.querySelectorAll("[data-od]")).map(el => {
+    const n = el.dataset.od;
+    return { n, circ: val("od" + n + "Circ"), decision: val("od" + n + "Decision") };
+  }).filter(r => r.circ || r.decision);
+}
+function researchDecided(){
+  return RESEARCH.some((_, i) => RESEARCH_CIRCS.some(([key]) => checked("r" + (i + 1) + "_" + key)));
+}
+function hasTreatmentDecision(){
+  const opt = radio("lstOption");
+  if (checked("use41") && ["1","2","3"].includes(opt)) return true;
+  if (checked("use41") && opt === "4" && lstItems().some(x => ["A","B","C"].includes(x.choice))) return true;
+  if (checked("use42") && otherDecisionRows().length) return true;
+  if (checked("use43") && researchDecided()) return true;
+  return false;
+}
+
+function sync(){
+  document.getElementById("part21Fields").classList.toggle("hidden", !checked("use21"));
+  document.getElementById("part22Fields").classList.toggle("hidden", !checked("use22"));
+  document.getElementById("part31Fields").classList.toggle("hidden", !checked("use31"));
+  document.getElementById("part32Fields").classList.toggle("hidden", !checked("use32"));
+  document.getElementById("part33Fields").classList.toggle("hidden", !checked("use33"));
+  document.getElementById("part34Fields").classList.toggle("hidden", !checked("use34"));
+  document.getElementById("deathOtherFields").classList.toggle("hidden", radio("deathPlace") !== "other");
+  NEARING.forEach(([id]) => document.getElementById(id + "Wrap").classList.toggle("hidden", !checked(id)));
+  document.getElementById("part41Fields").classList.toggle("hidden", !checked("use41"));
+  document.getElementById("lstTable").classList.toggle("hidden", radio("lstOption") !== "4");
+  ["cpr","vent","hydrate","nutrition","blood","antibiotics","other1", ...extraLstIds()].forEach(id => {
+    const wrap = document.getElementById(id + "CircWrap");
+    if (wrap) wrap.classList.toggle("hidden", radio(id + "Choice") !== "B");
+  });
+  document.getElementById("part42Fields").classList.toggle("hidden", !checked("use42"));
+  document.getElementById("part43Fields").classList.toggle("hidden", !checked("use43"));
+  document.getElementById("part51Fields").classList.toggle("hidden", !checked("use51"));
+  document.getElementById("interpreterFields").classList.toggle("hidden", !(checked("use51") && radio("langOption") === "2"));
+  document.getElementById("part52Fields").classList.toggle("hidden", !checked("use52"));
+  document.getElementById("epgDetailFields").classList.toggle("hidden", radio("epgOption") !== "2");
+  document.getElementById("part53Fields").classList.toggle("hidden", !checked("use53"));
+  document.getElementById("medDetailFields").classList.toggle("hidden", radio("medAdvice") !== "2");
+  document.getElementById("legalDetailFields").classList.toggle("hidden", radio("legalAdvice") !== "2");
+  document.getElementById("directionFields").classList.toggle("hidden", !checked("signedByOther"));
+  document.getElementById("marksmanFields").classList.toggle("hidden", !checked("useMarksman"));
+  document.getElementById("alertFields").classList.toggle("hidden", !checked("useAlert"));
+}
+
+function parseDob(s){
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+  if (!m) return null;
+  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  if (d.getFullYear() !== Number(m[3]) || d.getMonth() !== Number(m[2]) - 1 || d.getDate() !== Number(m[1])) return null;
+  return d;
+}
+function ageOn(dob, on){
+  let age = on.getFullYear() - dob.getFullYear();
+  const md = on.getMonth() - dob.getMonth();
+  if (md < 0 || (md === 0 && on.getDate() < dob.getDate())) age--;
+  return age;
+}
+function namesEqual(a, b){ return a && b && a.replace(/\s+/g, " ").toLowerCase() === b.replace(/\s+/g, " ").toLowerCase(); }
+function reviewForm(){
+  const errors = [];
+  const warnings = [];
+  if (!val("day") || !val("month") || !val("year")) errors.push("Enter the day, month and year on which the Advance Health Directive is made.");
+  if (!val("fullName")) errors.push("Enter your full name.");
+  if (!val("dob")) errors.push("Enter your date of birth.");
+  if (!val("address")) errors.push("Enter your address.");
+  const dob = parseDob(val("dob"));
+  if (val("dob") && !dob) warnings.push("Enter a valid date of birth so age can be checked.");
+  if (dob && ageOn(dob, new Date()) < 18) errors.push("You must have reached 18 years of age to make an Advance Health Directive (s 110P).");
+  if (!hasTreatmentDecision()) errors.push("Make at least one treatment decision in Part 4. Option 5 in Part 4.1 is not a treatment decision.");
+  if (checked("use41")) {
+    if (!radio("lstOption")) errors.push("If you complete Part 4.1, choose one of Options 1 to 5.");
+    if (radio("lstOption") === "4") {
+      const decided = lstItems().filter(x => x.choice);
+      if (!decided.length) errors.push("If you choose Option 4, complete at least one row of the life-sustaining treatment table.");
+      lstItems().forEach(item => {
+        if ((item.id === "other1" || item.id.startsWith("other")) && (item.name || item.choice || item.circ) && !item.name) errors.push("State the name of each other life-sustaining treatment you include.");
+        if (item.choice === "B" && !item.circ) errors.push("For " + (item.name || item.title) + ", specify the circumstances in which you consent.");
+      });
+    }
+  }
+  if (checked("use42")) {
+    otherDecisionRows().forEach(row => {
+      if (!row.circ || !row.decision) errors.push("Each Part 4.2 row needs both the health circumstances and your treatment decision.");
+    });
+  }
+  if (checked("use43")) {
+    RESEARCH.forEach((title, i) => {
+      const n = i + 1;
+      if (checked("r" + n + "_refuse") && RESEARCH_CIRCS.some(([key]) => key !== "refuse" && checked("r" + n + "_" + key))) {
+        errors.push("For “" + title + "”, do not tick consent circumstances and “I do not consent” together.");
+      }
+    });
+  }
+  if (checked("use33") && !radio("deathPlace")) warnings.push("Part 3.3 is marked complete, but no place option is selected.");
+  if (checked("use51") && !radio("langOption")) warnings.push("Part 5.1 is marked complete, but no interpreter option is selected.");
+  if (checked("use51") && radio("langOption") === "2" && !val("intName")) warnings.push("If you engaged an interpreter or translator, complete and attach the interpreter/translator statement.");
+  if (checked("use52") && !radio("epgOption")) warnings.push("Part 5.2 is marked complete, but no Enduring Power of Guardianship option is selected.");
+  if (checked("use52") && radio("epgOption") === "2" && !val("epg1Name")) warnings.push("If you have made an Enduring Power of Guardianship, include the enduring guardian’s name.");
+  if (checked("signedByOther") && !val("signerName")) errors.push("Enter the name of the person who will sign at your direction (s 110Q).");
+  const barred = [val("fullName"), val("signerName"), val("intName")];
+  [["w1Name","authorised witness"],["w2Name","other witness"]].forEach(([id, label]) => {
+    barred.forEach(name => { if (namesEqual(val(id), name)) errors.push("The " + label + " cannot be the maker, a person signing for the maker, or the interpreter/translator."); });
+  });
+  if (!val("w1Name") || !val("w2Name")) warnings.push("Witness names can be completed later, but two eligible witnesses must be present when you sign (s 110Q).");
+  if (val("w1Name") && val("w2Name") && namesEqual(val("w1Name"), val("w2Name"))) errors.push("The two witnesses must be different people.");
+  if (!val("phone") && !val("email")) warnings.push("Phone number and email are optional, but including at least one makes it easier to contact you.");
+  warnings.push("This app cannot confirm full legal capacity or that a witness is authorised to take declarations.");
+  warnings.push("After printing, initial every crossed-out part, and all required signatures must be made by hand.");
+  return { errors, warnings };
+}
+function showReview(result){
+  const box = document.getElementById("reviewBox");
+  box.classList.remove("hidden", "bad");
+  if (result.errors.length) box.classList.add("bad");
+  const items = [...result.errors, ...result.warnings].map(t => `<li>${t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</li>`).join("");
+  box.innerHTML = `<strong>${result.errors.length ? "The form cannot be generated until these matters are fixed." : "Ready to generate the Advance Health Directive form."}</strong><ul>${items}</ul>`;
+}
+
+let signFontPromise = null;
+function loadSignFont(){
+  if (!signFontPromise) {
+    signFontPromise = fetch("DejaVuSans.ttf").then(res => {
+      if (!res.ok) throw new Error("font");
+      return res.arrayBuffer();
+    }).then(buf => {
+      const bytes = new Uint8Array(buf);
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }).catch(err => {
+      signFontPromise = null;
+      throw err;
+    });
+  }
+  return signFontPromise;
+}
+async function make(){
+  const result = reviewForm();
+  showReview(result);
+  if (result.errors.length) { document.getElementById("reviewBox").scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  if (!window.jspdf) { alert("The PDF library did not load. Check your internet connection and try again."); return; }
+  let signFont;
+  try { signFont = await loadSignFont(); }
+  catch { alert("The signature symbol font did not load. Try again."); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation:"portrait", unit:"mm", format:"a4", compress:true });
+  doc.addFileToVFS("DejaVuSans.ttf", signFont);
+  doc.addFont("DejaVuSans.ttf", "DejaVuSans", "normal");
+  const W = 210, H = 297, L = 16, R = 16, CONTENT = W - L - R;
+  let y = 16;
+  const ink = [28, 36, 51], mute = [92, 107, 126], line = [197, 206, 217], fill = [244, 246, 249], strikeInk = [120, 128, 140], headFill = [232, 236, 242];
+  function footer(pageNo, total){
+    doc.setDrawColor(...line);
+    doc.setLineWidth(0.3);
+    doc.line(L, H - 12, W - R, H - 12);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(...mute);
+    doc.text("Advance Health Directive", L, H - 7);
+    doc.text(pageNo + " / " + total, W - R, H - 7, { align:"right" });
+  }
+  let afterField = false;
+  function newPage(){ doc.addPage(); y = 16; afterField = false; }
+  function need(h){ if (y + h > H - 18) newPage(); }
+  function setBody(size, style, color){
+    doc.setFont("helvetica", style || "normal");
+    doc.setFontSize(size || 10.5);
+    doc.setTextColor(...(color || ink));
+  }
+  function write(text, opts = {}){
+    const size = opts.size || 10.5;
+    const style = opts.style || "normal";
+    const indent = opts.indent || 0;
+    setBody(size, style, opts.strike ? strikeInk : (opts.mute ? mute : ink));
+    const lines = doc.splitTextToSize(String(text), CONTENT - indent);
+    const lh = opts.lh || (size * 0.42 + 1.7);
+    const lead = afterField ? 4 : 0;
+    afterField = false;
+    need(lead + lines.length * lh + (opts.after ?? 2));
+    if (lead && y > 18) y += lead;
+    lines.forEach(lineText => {
+      doc.text(lineText, L + indent, y);
+      if (opts.strike) {
+        const w = doc.getTextWidth(lineText);
+        doc.setDrawColor(...strikeInk);
+        doc.setLineWidth(0.35);
+        doc.line(L + indent, y - size * 0.12, L + indent + w, y - size * 0.12);
+      }
+      y += lh;
+    });
+    y += opts.after ?? 2;
+  }
+  function section(title){
+    afterField = false;
+    need(42);
+    y += y > 20 ? 6 : 2;
+    doc.setFillColor(...headFill);
+    doc.roundedRect(L, y - 5.2, CONTENT, 9.2, 1.6, 1.6, "F");
+    setBody(12, "bold");
+    doc.text(title, L + 3.2, y + 0.8);
+    y += 9;
+  }
+  function fieldAt(x, width, label, value, strike){
+    const shown = String(value || "").trim();
+    setBody(10.5, "normal");
+    const lines = shown ? doc.splitTextToSize(shown, width - 7) : [""];
+    const boxH = Math.max(9, lines.length * 5 + 4);
+    return { label, lines, boxH, strike: !!strike, x, width };
+  }
+  const LABEL_ABOVE = 1.8;
+  const LABEL_BELOW = 2.2;
+  function drawField(spec, top){
+    setBody(8, "normal", mute);
+    doc.text(spec.label, spec.x, top);
+    const boxTop = top + LABEL_BELOW;
+    doc.setDrawColor(...line);
+    doc.setFillColor(...(spec.strike ? [236, 238, 241] : fill));
+    doc.setLineWidth(0.3);
+    doc.roundedRect(spec.x, boxTop, spec.width, spec.boxH, 1.4, 1.4, "FD");
+    setBody(10.5, "normal", spec.strike ? strikeInk : ink);
+    let ty = boxTop + 5.6;
+    spec.lines.forEach(lineText => {
+      if (lineText) doc.text(lineText, spec.x + 3.2, ty);
+      if (spec.strike && lineText) {
+        const w = Math.min(doc.getTextWidth(lineText), spec.width - 7);
+        doc.setDrawColor(...strikeInk);
+        doc.line(spec.x + 3.2, ty - 1.35, spec.x + 3.2 + w, ty - 1.35);
+      }
+      ty += 5;
+    });
+    return boxTop + spec.boxH;
+  }
+  function field(label, value, strike){
+    const spec = fieldAt(L, CONTENT, label, value, strike);
+    need(LABEL_ABOVE + LABEL_BELOW + spec.boxH + 3.2);
+    y += LABEL_ABOVE;
+    y = drawField(spec, y) + 3.2;
+    afterField = true;
+  }
+  function fieldPair(left, right){
+    const gap = 4;
+    const col = (CONTENT - gap) / 2;
+    const a = fieldAt(L, col, left.label, left.value, left.strike);
+    const b = fieldAt(L + col + gap, col, right.label, right.value, right.strike);
+    const boxH = Math.max(a.boxH, b.boxH);
+    a.boxH = boxH;
+    b.boxH = boxH;
+    need(LABEL_ABOVE + LABEL_BELOW + boxH + 3.2);
+    y += LABEL_ABOVE;
+    const top = y;
+    drawField(a, top);
+    y = drawField(b, top) + 3.2;
+    afterField = true;
+  }
+  function signBox(label){
+    afterField = false;
+    need(26);
+    y += LABEL_ABOVE;
+    setBody(8, "normal", mute);
+    doc.text(label, L, y);
+    y += LABEL_BELOW;
+    doc.setDrawColor(...line);
+    doc.setFillColor(255, 255, 255);
+    doc.setLineWidth(0.35);
+    doc.roundedRect(L, y, CONTENT, 16, 1.4, 1.4, "S");
+    doc.setFont("DejaVuSans", "normal");
+    doc.setFontSize(15);
+    doc.setTextColor(...mute);
+    doc.text("✍", L + 4.2, y + 10.6);
+    y += 19.4;
+  }
+  function signRule(){
+    afterField = false;
+    need(6);
+    if (y <= 18) return;
+    doc.setDrawColor(214, 221, 230);
+    doc.setLineWidth(0.25);
+    doc.line(L, y, W - R, y);
+    y += 5;
+  }
+  function checkBox(x, baseline, isChecked, strike){
+    const s = 3.5;
+    const top = baseline - 3.05;
+    doc.setDrawColor(...(strike ? strikeInk : line));
+    doc.setFillColor(255, 255, 255);
+    doc.setLineWidth(0.35);
+    doc.rect(x, top, s, s, "S");
+    if (isChecked) {
+      doc.setDrawColor(...(strike ? strikeInk : ink));
+      doc.setLineWidth(0.55);
+      doc.line(x + 0.7, top + 1.85, x + 1.45, top + 2.7);
+      doc.line(x + 1.45, top + 2.7, x + 2.9, top + 0.75);
+    }
+  }
+  function tickRow(text, isChecked, strike){
+    afterField = false;
+    const size = 10.5;
+    const indent = 7.4;
+    setBody(size, "normal", strike ? strikeInk : ink);
+    const lines = doc.splitTextToSize(text, CONTENT - indent);
+    const lh = size * 0.42 + 1.7;
+    need(lines.length * lh + 1.5);
+    checkBox(L, y, isChecked, strike);
+    lines.forEach(lineText => {
+      doc.text(lineText, L + indent, y);
+      if (strike) {
+        const w = doc.getTextWidth(lineText);
+        doc.setDrawColor(...strikeInk);
+        doc.setLineWidth(0.35);
+        doc.line(L + indent, y - size * 0.12, L + indent + w, y - size * 0.12);
+      }
+      y += lh;
+    });
+    y += 1.5;
+  }
+  function crossedNote(){
+    write("Crossed out. Maker to initial: __________", { size:8, style:"bold", mute:true, after:2 });
+  }
+
+  setBody(16, "bold");
+  doc.text("Advance Health Directive", L, y);
+  y += 7;
+  write("This form is for people who want to make an Advance Health Directive in Western Australia.");
+  write("To make an Advance Health Directive, you must be 18 years or older and have full legal capacity. Your Advance Health Directive is about your future treatment. It will only come into effect if you are unable to make reasonable judgements or decisions at a time when you require treatment.");
+  write("Part 4 contains your treatment decisions. If you choose not to make any treatment decisions in Part 4, then the document is not considered a valid Advance Health Directive under the Guardianship and Administration Act 1990.");
+  tickRow("In making this Advance Health Directive, I revoke all prior Advance Health Directives made by me.", checked("revokePrior"), false);
+  write("This form must be completed in English. You are encouraged to seek medical and/or legal advice, and to discuss your decisions with family and close friends.");
+
+  section("Part 1: My personal details");
+  write("This Advance Health Directive is made under the Guardianship and Administration Act 1990 Part 9B on the " + (val("day") || "................") + " day of " + (val("month") || "........................") + " " + (val("year") || "20..........") + ".");
+  field("Full name", val("fullName"));
+  field("Date of birth", val("dob"));
+  field("Address", val("address"));
+  fieldPair({ label:"Suburb", value: val("suburb") }, { label:"State / Postcode", value: [val("state"), val("postcode")].filter(Boolean).join(" ") });
+  fieldPair({ label:"Phone number", value: val("phone") }, { label:"Email", value: val("email") });
+
+  section("Part 2: My health");
+  write("2.1 My major health conditions", { size:11, style:"bold", strike: !checked("use21") });
+  if (!checked("use21")) { crossedNote(); write("Please list any major health conditions below.", { strike:true }); }
+  else field("Please list any major health conditions below", val("healthConditions"));
+  write("2.2 When talking with me about my health, these things are important to me", { size:11, style:"bold", strike: !checked("use22") });
+  if (!checked("use22")) { crossedNote(); write("Please describe what is important to you when talking to health professionals about your treatment.", { strike:true }); }
+  else field("Please describe what is important to you when talking to health professionals about your treatment", val("talkImportant"));
+
+  section("Part 3: My values and preferences");
+  write("In this part, you are not making decisions about your future treatment. Use Part 4 to make decisions about your future treatments.", { mute:true });
+  write("3.1 These things are important to me", { size:11, style:"bold", strike: !checked("use31") });
+  if (!checked("use31")) { crossedNote(); write("Please describe what ‘living well’ means to you now and into the future.", { strike:true }); }
+  else {
+    field("Please describe", val("livingWell"));
+    LIVING_WELL.forEach(([id, text]) => tickRow(text, checked(id), false));
+  }
+  write("3.2 These are things that worry me when I think about my future health", { size:11, style:"bold", strike: !checked("use32") });
+  if (!checked("use32")) { crossedNote(); write("Please describe any worries you have about the outcomes of future illness or injury.", { strike:true }); }
+  else field("Please describe any worries you have about the outcomes of future illness or injury", val("worries"));
+  write("3.3 When I am nearing death, this is where I would like to be", { size:11, style:"bold", strike: !checked("use33") });
+  if (!checked("use33")) { crossedNote(); write("Please indicate where you would like to be when you are nearing death.", { strike:true }); }
+  else {
+    tickRow("I want to be at home – where I am living at the time", radio("deathPlace") === "home", false);
+    tickRow("I do not want to be at home – provide more details below", radio("deathPlace") === "notHome", false);
+    tickRow("I do not have a preference – I would like to be wherever I can receive the best care for my needs at the time", radio("deathPlace") === "noPref", false);
+    tickRow("Other – please specify: " + (val("deathPlaceOther") || "________________"), radio("deathPlace") === "other", false);
+    field("Please provide more detail about your choice", val("deathPlaceDetail"));
+  }
+  write("3.4 When I am nearing death, these things are important to me", { size:11, style:"bold", strike: !checked("use34") });
+  if (!checked("use34")) { crossedNote(); write("Please describe what is important to you and what would comfort you when you are nearing death.", { strike:true }); }
+  else {
+    field("Please describe", val("nearingDeath"));
+    NEARING.forEach(([id, text, detailId]) => {
+      tickRow(text, checked(id), false);
+      if (checked(id) && val(detailId)) field("Details", val(detailId));
+    });
+  }
+
+  section("Part 4: My Advance Health Directive treatment decisions");
+  write("A treatment is any medical or surgical treatment (including palliative care and life-sustaining measures such as assisted ventilation and cardiopulmonary resuscitation), dental treatment, or other health care. A treatment decision includes a decision to consent or refuse consent to participation in medical research.");
+  write("4.1 Life-sustaining treatment decisions", { size:11, style:"bold", strike: !checked("use41") });
+  if (!checked("use41")) { crossedNote(); write("No life-sustaining treatment decision is made in Part 4.1.", { strike:true }); }
+  else {
+    write("If I do not have the capacity to make or communicate treatment decisions about my health care in the future, I make the following decisions about life-sustaining treatment:");
+    const opt = radio("lstOption");
+    tickRow("Option 1 — I consent to all treatments aimed at sustaining or prolonging my life.", opt === "1", opt && opt !== "1");
+    tickRow("Option 2 — I consent to all treatments aimed at sustaining or prolonging my life unless it is apparent that I am so unwell from injury or illness that there is no reasonable prospect that I will recover to the extent that I can survive without continuous life-sustaining treatments. In such a situation, I withdraw consent to life-sustaining treatments.", opt === "2", opt && opt !== "2");
+    tickRow("Option 3 — I refuse consent to all treatments aimed at sustaining or prolonging my life.", opt === "3", opt && opt !== "3");
+    tickRow("Option 4 — I make the following decisions about specific life-sustaining treatments as listed in the table below.", opt === "4", opt && opt !== "4");
+    tickRow("Option 5 — I cannot decide at this time.", opt === "5", opt && opt !== "5");
+    if (opt === "4") {
+      const extrasOnForm = lstItems().filter(x => x.id !== "other1" && x.id.startsWith("other") && (x.name || x.choice));
+      lstItems().filter(x => !x.id.startsWith("other") || x.id === "other1" || x.name || x.choice).forEach(item => {
+        if (item.id.startsWith("other") && item.id !== "other1") return;
+        need(28);
+        write(item.title + (item.name && item.id === "other1" ? ": " + item.name : ""), { style:"bold", after:1.2 });
+        tickRow("A. I consent to this treatment in all circumstances", item.choice === "A", false);
+        tickRow("B. I consent to this treatment in the following circumstances", item.choice === "B", false);
+        if (item.choice === "B") field("Option B only: circumstances", item.circ);
+        tickRow("C. I refuse consent to this treatment in all circumstances", item.choice === "C", false);
+        tickRow("D. I cannot decide at this time", item.choice === "D", false);
+      });
+      const extraPages = extrasOnForm.length ? Math.ceil(extrasOnForm.length / 3) : 0;
+      write("I have made other life-sustaining treatment decisions using the template and attached " + (extraPages || "________") + " additional pages.");
+      extrasOnForm.forEach((item, idx) => {
+        if (idx % 3 === 0) { newPage(); section("Additional pages for Part 4.1 Life-sustaining treatment decisions"); }
+        write(item.title + ": " + (item.name || ""), { style:"bold", after:1.2 });
+        tickRow("A. I consent to this treatment in all circumstances", item.choice === "A", false);
+        tickRow("B. I consent to this treatment in the following circumstances", item.choice === "B", false);
+        if (item.choice === "B") field("Option B only: circumstances", item.circ);
+        tickRow("C. I refuse consent to this treatment in all circumstances", item.choice === "C", false);
+        tickRow("D. I cannot decide at this time", item.choice === "D", false);
+      });
+    }
+  }
+
+  write("4.2 Other treatment decisions", { size:11, style:"bold", strike: !checked("use42") });
+  if (!checked("use42")) { crossedNote(); write("No other treatment decisions are made in Part 4.2.", { strike:true }); }
+  else {
+    const rows = otherDecisionRows();
+    const first = rows.slice(0, 3);
+    const rest = rows.slice(3);
+    first.forEach(row => {
+      field("Health circumstances", row.circ);
+      field("My treatment decisions", row.decision);
+    });
+    write("I have made more treatment decisions using the template and attached " + (rest.length ? String(Math.ceil(rest.length / 4)) : "________") + " additional pages.");
+    rest.forEach((row, idx) => {
+      if (idx % 4 === 0) { newPage(); section("Additional pages for Part 4.2 – other treatment decisions"); }
+      field("Health circumstances", row.circ);
+      field("My treatment decisions", row.decision);
+    });
+  }
+
+  write("4.3 Medical research", { size:11, style:"bold", strike: !checked("use43") });
+  if (!checked("use43")) { crossedNote(); write("No medical research decision is made in Part 4.3.", { strike:true }); }
+  else {
+    write("Please tick a box showing whether you consent to taking part in the listed medical research activities and the circumstances in which you would consent. You may tick more than one circumstance for each research activity.");
+    RESEARCH.forEach((title, i) => {
+      const n = i + 1;
+      need(28);
+      write(title, { style:"bold", after:1.2 });
+      RESEARCH_CIRCS.forEach(([key, text]) => tickRow(text, checked("r" + n + "_" + key), false));
+    });
+  }
+
+  section("Part 5: People who helped me complete this form");
+  write("5.1 Did you use the services of an interpreter and/or a translator when completing this form?", { size:11, style:"bold", strike: !checked("use51") });
+  if (!checked("use51")) { crossedNote(); write("Part 5.1 is not completed.", { strike:true }); }
+  else {
+    tickRow("Option 1 — English is my first language – I did not need to engage an interpreter and/or translator.", radio("langOption") === "1", false);
+    tickRow("Option 2 — English is not my first language – I engaged an interpreter and/or translator when making this Advance Health Directive and I have attached an interpreter/translator statement.", radio("langOption") === "2", false);
+    tickRow("Option 3 — English is not my first language – I did not engage an interpreter and/or translator when making this Advance Health Directive.", radio("langOption") === "3", false);
+  }
+  write("5.2 Have you made an Enduring Power of Guardianship (EPG)?", { size:11, style:"bold", strike: !checked("use52") });
+  if (!checked("use52")) { crossedNote(); write("Part 5.2 is not completed.", { strike:true }); }
+  else {
+    tickRow("Option 1 — I have not made an Enduring Power of Guardianship.", radio("epgOption") === "1", false);
+    tickRow("Option 2 — I have made an Enduring Power of Guardianship.", radio("epgOption") === "2", false);
+    if (radio("epgOption") === "2") {
+      write("My EPG was made on the " + (val("epgDay") || "........") + " day of " + (val("epgMonth") || "....................") + " " + (val("epgYear") || "..........") + ".");
+      field("My EPG is kept in the following place", val("epgPlace"));
+      fieldPair({ label:"Enduring guardian name", value: val("epg1Name") }, { label:"Phone", value: val("epg1Phone") });
+      fieldPair({ label:"Joint enduring guardian (if appointed)", value: val("epg2Name") }, { label:"Phone", value: val("epg2Phone") });
+      fieldPair({ label:"Substitute enduring guardian (if any)", value: val("sub1Name") }, { label:"Phone", value: val("sub1Phone") });
+      fieldPair({ label:"Other substitute enduring guardian", value: val("sub2Name") }, { label:"Phone", value: val("sub2Phone") });
+    }
+  }
+  write("5.3 Did you seek medical and/or legal advice about making this Advance Health Directive?", { size:11, style:"bold", strike: !checked("use53") });
+  if (!checked("use53")) { crossedNote(); write("Part 5.3 is not completed.", { strike:true }); }
+  else {
+    write("Medical advice", { style:"bold" });
+    tickRow("Option 1 — I did not obtain medical advice about the making of this Advance Health Directive.", radio("medAdvice") === "1", false);
+    tickRow("Option 2 — I did obtain medical advice about the making of this Advance Health Directive.", radio("medAdvice") === "2", false);
+    if (radio("medAdvice") === "2") {
+      fieldPair({ label:"Name", value: val("medName") }, { label:"Phone", value: val("medPhone") });
+      field("Practice", val("medPractice"));
+    }
+    write("Legal advice", { style:"bold" });
+    tickRow("Option 1 — I did not obtain legal advice about the making of this Advance Health Directive.", radio("legalAdvice") === "1", false);
+    tickRow("Option 2 — I did obtain legal advice about the making of this Advance Health Directive.", radio("legalAdvice") === "2", false);
+    if (radio("legalAdvice") === "2") {
+      fieldPair({ label:"Name", value: val("legalName") }, { label:"Phone", value: val("legalPhone") });
+      field("Practice", val("legalPractice"));
+    }
+  }
+
+  section("Part 6: Signature and witnessing");
+  write("You must sign this form in the presence of 2 witnesses. Both witnesses must be present when you sign this form. The witnesses must sign in each other’s presence.");
+  write("Signed by: (signature of person making this Advance Health Directive)", { style:"bold", after:1.2 });
+  signBox("signature of person making this Advance Health Directive");
+  field("Date (dd/mm/year)", val("signDate") || madeDateText());
+  if (checked("signedByOther")) {
+    write("Or", { style:"bold" });
+    write("Signed by: (name of person who the maker of Advance Health Directive has directed to sign)", { after:1.2 });
+    field("Name of person directed to sign", val("signerName"));
+    signBox("Signature of person directed to sign");
+    field("Date (dd/mm/year)", val("signerDate") || val("signDate") || madeDateText());
+    write("In the presence of, and at the direction of: " + (val("fullName") || "________________"));
+  }
+  need(88);
+  signRule();
+  write("Witnessed by a person authorised by law to take statutory declarations:", { style:"bold", after:1.2 });
+  signBox("authorised witness’s signature");
+  fieldPair({ label:"authorised witness’s full name", value: val("w1Name") }, { label:"Date (dd/mm/year)", value: val("w1Date") });
+  field("Address", val("w1Address"));
+  field("Occupation of authorised witness", val("w1Occupation"));
+  need(88);
+  signRule();
+  write("And witnessed by another person:", { style:"bold", after:1.2 });
+  signBox("witness’s signature");
+  fieldPair({ label:"witness’s full name", value: val("w2Name") }, { label:"Date (dd/mm/year)", value: val("w2Date") });
+  field("Address", val("w2Address"));
+  field("Occupation", val("w2Occupation"));
+
+  if (checked("useMarksman")) {
+    newPage();
+    section("Marksman clause");
+    write("If you include a marksman clause it is recommended that you seek legal advice (solicitor or community legal service).");
+    write("You and your witnesses must also sign/mark Part 6 of the Advance Health Directive.");
+    write("Signed by: " + (val("fullName") || "________________") + " by making (his, her or their) mark, (he, she or they) being incapable of signing (his, her or their) name.");
+    signBox("Mark of the person making this Advance Health Directive");
+    field("Date (dd/mm/year)", val("marksmanDate") || val("signDate") || madeDateText());
+    write("Witnessed by a person authorised by law to take statutory declarations:", { style:"bold" });
+    signBox("witness’s signature");
+    fieldPair({ label:"witness’s full name", value: val("w1Name") }, { label:"Date", value: val("w1Date") });
+    field("Witness’s address", val("w1Address"));
+    field("Occupation of witness", val("w1Occupation"));
+    write("And witnessed by another person:", { style:"bold" });
+    signBox("witness’s signature");
+    fieldPair({ label:"witness’s full name", value: val("w2Name") }, { label:"Date", value: val("w2Date") });
+    field("Witness’s address", val("w2Address"));
+    field("Occupation of witness", val("w2Occupation"));
+  }
+
+  if (checked("use51") && radio("langOption") === "2") {
+    newPage();
+    section("Interpreter/translator statement");
+    write("Use this section if you used the services of an interpreter and/or translator when making your Advance Health Directive. Your interpreter/translator cannot witness your signature on the Advance Health Directive.");
+    field("Full name of interpreter/translator", val("intName"));
+    fieldPair({ label:"Phone number", value: val("intPhone") }, { label:"Email", value: val("intEmail") });
+    field("Agency name (if applicable)", val("intAgency"));
+    field("I interpreted/translated this Advance Health Directive to the maker in the following language", val("intLanguage"));
+    write("I have been certified by NAATI as:", { style:"bold" });
+    NAATI.forEach(([id, text]) => tickRow(text, checked(id), false));
+    tickRow("I am not certified by NAATI", checked("naatiNot"), false);
+    field("NAATI Number", val("naatiNumber"));
+    write("I have a qualification in the following:", { style:"bold" });
+    tickRow("Translating qualification from a university", checked("qualUniT"), false);
+    tickRow("Interpreting qualification from a university", checked("qualUniI"), false);
+    tickRow("Translating qualification from a Vocational Education and Training institution", checked("qualVetT"), false);
+    tickRow("Interpreting qualification from a Vocational Education and Training institution", checked("qualVetI"), false);
+    tickRow("Registration with the Aboriginal Interpreting WA for languages of some Aboriginal communities", checked("qualAiwa"), false);
+    tickRow("I do not have a qualification in interpreting/translating.", checked("qualNone"), false);
+    tickRow("I am a family member or friend of the maker: Yes", radio("intFamily") === "yes", false);
+    tickRow("I am a family member or friend of the maker: No", radio("intFamily") === "no", false);
+    tickRow("Interpreting/translating took place in person", checked("intInPerson"), false);
+    tickRow("Interpreting/translating took place via phone/videoconference", checked("intRemote"), false);
+    tickRow("I provided a true and correct sight translation of the Advance Health Directive to the individual.", checked("confSight"), false);
+    tickRow("I provided a true and correct written translation of the Advance Health Directive to the individual.", checked("confWrittenAhd"), false);
+    tickRow("I provided a true and correct written translation of the individual’s original information and instructions.", checked("confWrittenMaker"), false);
+    tickRow("I interpreted the dialogue between the individual and medical professional/legal professional/other third party about the Advance Health Directive to the best of my ability.", checked("confDialogue"), false);
+    signBox("signature of translator or interpreter");
+    field("Date (dd/mm/year)", val("intDate"));
+  }
+
+  if (checked("useAlert")) {
+    newPage();
+    section("Advance Health Directive Alert Card");
+    write("ALERT", { size:14, style:"bold" });
+    write("In case of a medical emergency please contact the person below who will have a copy of my Advance Health Directive (AHD).");
+    const first = val("alertFirst") || (val("fullName").split(" ")[0] || "");
+    const last = val("alertLast") || val("fullName").split(" ").slice(1).join(" ");
+    fieldPair({ label:"First name", value: first }, { label:"Last name", value: last });
+    field("Date of birth", val("dob"));
+    fieldPair({ label:"Person who will have a copy – first name", value: val("alertCopyFirst") }, { label:"Last name", value: val("alertCopyLast") });
+    fieldPair({ label:"Contact number", value: val("alertCopyPhone") }, { label:"Relationship to me", value: val("alertCopyRel") });
+    field("My AHD is located at", val("alertLocation"));
+    tickRow("My GP is also aware of my AHD and has a copy.", checked("alertGpAware"), false);
+    fieldPair({ label:"GP name", value: val("alertGp") }, { label:"GP tel", value: val("alertGpTel") });
+    fieldPair({ label:"Other copy holder", value: val("alertCopy1Name") }, { label:"Tel", value: val("alertCopy1Tel") });
+    fieldPair({ label:"Other copy holder", value: val("alertCopy2Name") }, { label:"Tel", value: val("alertCopy2Tel") });
+    fieldPair({ label:"Other copy holder", value: val("alertCopy3Name") }, { label:"Tel", value: val("alertCopy3Tel") });
+    field("Usual treating hospital", val("alertHospital"));
+    write("Enduring Power of Guardianship", { style:"bold" });
+    tickRow("Have you appointed an enduring guardian? Yes", radio("epgOption") === "2", false);
+    tickRow("Have you appointed an enduring guardian? No", radio("epgOption") === "1", false);
+    fieldPair({ label:"Enduring guardian name", value: val("epg1Name") }, { label:"Tel", value: val("epg1Phone") });
+    fieldPair({ label:"Joint enduring guardian", value: val("epg2Name") }, { label:"Tel", value: val("epg2Phone") });
+    write("Department of Health T: (08) 9222 2300  E: acp@health.wa.gov.au  W: healthywa.wa.gov.au/AdvanceCarePlanning", { size:8, mute:true });
+  }
+
+  const total = doc.getNumberOfPages();
+  for (let p = 1; p <= total; p++) { doc.setPage(p); footer(p, total); }
+  const name = (val("fullName").replace(/[^a-z0-9 -]/gi, "").trim().replace(/\s+/g, "_")) || "maker";
+  doc.save("Advance_Health_Directive_" + name + ".pdf");
+}
+
+function collectFormData(){
+  const data = { format:"advance-health-directive", version:1, exportedAt:new Date().toISOString(), fields:{}, radios:{} };
+  document.querySelectorAll("#ahdForm input, #ahdForm textarea, #ahdForm select").forEach(el => {
+    if (el.type === "radio") { if (el.checked) data.radios[el.name] = el.value; }
+    else if (el.type === "checkbox") data.fields[el.id] = { type:"checkbox", value:el.checked };
+    else if (el.id) data.fields[el.id] = { type:el.tagName.toLowerCase(), value:el.value };
+  });
+  data.extraLst = extraLstIds().map(id => Number(id.slice(5)));
+  data.extraOd = extraOdIds();
+  return data;
+}
+function exportJson(){
+  const data = collectFormData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const name = (val("fullName").replace(/[^a-z0-9 -]/gi, "").trim().replace(/\s+/g, "_")) || "maker";
+  a.href = url; a.download = "Advance_Health_Directive_" + name + ".json";
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+function restoreOccupationFields(fields){
+  ["w1Occupation","w2Occupation"].forEach(id => {
+    if (!fields || !fields[id] || !document.getElementById(id)) return;
+    const raw = String(fields[id]?.value ?? "");
+    const other = fields[id + "Other"] ? String(fields[id + "Other"].value ?? "") : "";
+    if (!raw && !other) return;
+    setOccupation(id, raw === OTHER_OCC ? other : raw);
+  });
+}
+function restoreExtras(data){
+  document.getElementById("extraLst").innerHTML = "";
+  (data.extraLst || []).forEach(n => document.getElementById("extraLst").appendChild(lstBlock("other" + n, "Other life-sustaining treatment (" + n + ")", "", true)));
+  document.getElementById("otherDecisions").innerHTML = "";
+  document.getElementById("otherDecisions").appendChild(otherDecisionBlock(1));
+  (data.extraOd || []).forEach(n => document.getElementById("otherDecisions").appendChild(otherDecisionBlock(n)));
+}
+function applyFormData(data){
+  restoreExtras(data);
+  let restored = 0;
+  Object.entries(data.fields || {}).forEach(([id, item]) => {
+    const el = document.getElementById(id); if (!el || !item || !Object.prototype.hasOwnProperty.call(item, "value")) return;
+    if (el.type === "checkbox") el.checked = !!item.value; else if (el.type !== "radio") applyImportedValue(el, item.value);
+    restored++;
+  });
+  Object.entries(data.radios || {}).forEach(([name, value]) => {
+    const el = Array.from(document.querySelectorAll('#ahdForm input[type="radio"]')).find(x => x.name === name && x.value === value);
+    if (el) { el.checked = true; restored++; }
+  });
+  fillDayOptions("day", "month", "year");
+  fillDayOptions("epgDay", "epgMonth", "epgYear");
+  syncPickerFromParts("madeOn", "day", "month", "year");
+  syncPickerFromParts("epgMadeOn", "epgDay", "epgMonth", "epgYear");
+  restoreOccupationFields(data.fields);
+  sync();
+  return restored;
+}
+const SAVE_KEY = "ahd-form-autosave";
+const PREF_KEY = "ahd-autosave-enabled";
+let saveTimer = 0;
+let restoringForm = false;
+let autosaveArmed = false;
+function autosaveEnabled(){ return document.getElementById("autosaveToggle").checked; }
+function readAutosavePref(){ try { return localStorage.getItem(PREF_KEY) !== "0"; } catch (err) { return true; } }
+function writeAutosavePref(on){ try { localStorage.setItem(PREF_KEY, on ? "1" : "0"); } catch (err) {} }
+function setSaveStatus(text){
+  const el = document.getElementById("saveStatus");
+  el.hidden = !text;
+  el.textContent = text || "";
+}
+function saveAutosave(){
+  if (restoringForm || !autosaveArmed || !autosaveEnabled()) return;
+  clearTimeout(saveTimer);
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(collectFormData()));
+    setSaveStatus("Saved in this browser.");
+  } catch (err) {
+    setSaveStatus("This browser could not save the form.");
+  }
+}
+function scheduleAutosave(){
+  if (restoringForm || !autosaveEnabled()) return;
+  autosaveArmed = true;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveAutosave, 350);
+}
+function clearAutosave(){
+  clearTimeout(saveTimer);
+  autosaveArmed = false;
+  try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+  setSaveStatus(autosaveEnabled() ? "" : "Autosave is off.");
+}
+function restoreAutosave(){
+  if (!autosaveEnabled()) {
+    try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+    setSaveStatus("Autosave is off.");
+    return;
+  }
+  let raw = null;
+  try { raw = localStorage.getItem(SAVE_KEY); } catch (err) { return; }
+  if (!raw) return;
+  restoringForm = true;
+  try {
+    const data = JSON.parse(raw);
+    if (!data || data.format !== "advance-health-directive" || !data.fields || typeof data.fields !== "object" || !data.radios || typeof data.radios !== "object") throw new Error("bad save");
+    applyFormData(data);
+    autosaveArmed = true;
+    setSaveStatus("Restored the form saved in this browser.");
+  } catch (err) {
+    clearAutosave();
+  } finally {
+    restoringForm = false;
+  }
+}
+function importJsonFile(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data || data.format !== "advance-health-directive" || !data.fields || typeof data.fields !== "object" || !data.radios || typeof data.radios !== "object") throw new Error("This is not a recognised Advance Health Directive JSON file.");
+      restoringForm = true;
+      const restored = applyFormData(data);
+      restoringForm = false;
+      if (autosaveEnabled()) {
+        autosaveArmed = true;
+        saveAutosave();
+      }
+      alert("Import complete. " + restored + " field selections restored. Review the form before generating the PDF.");
+    } catch (err) { restoringForm = false; alert("Could not import this file: " + err.message); }
+  };
+  reader.onerror = () => alert("The JSON file could not be read.");
+  reader.readAsText(file);
+}
+
+fillStaticBoxes();
+document.getElementById("otherDecisions").appendChild(otherDecisionBlock(1));
+document.getElementById("lstRows").appendChild(lstBlock("other1", "Other life-sustaining treatment (1)", "State the treatment if you want to add one on the form. Further treatments can be added on additional pages.", false));
+document.getElementById("addLst").addEventListener("click", () => {
+  const n = nextLstNumber();
+  document.getElementById("extraLst").appendChild(lstBlock("other" + n, "Other life-sustaining treatment (" + n + ")", "", true));
+  scheduleAutosave();
+});
+document.getElementById("addOtherDecision").addEventListener("click", () => {
+  document.getElementById("otherDecisions").appendChild(otherDecisionBlock(nextOdNumber()));
+  scheduleAutosave();
+});
+document.getElementById("ahdForm").addEventListener("change", sync);
+document.getElementById("ahdForm").addEventListener("input", sync);
+["input","change"].forEach(evt => document.getElementById("madeOn").addEventListener(evt, () => applyDatePicker("madeOn", "day", "month", "year")));
+["day","month","year"].forEach(id => document.getElementById(id).addEventListener("change", () => {
+  if (id !== "day") fillDayOptions("day", "month", "year");
+  syncPickerFromParts("madeOn", "day", "month", "year");
+}));
+["input","change"].forEach(evt => document.getElementById("epgMadeOn").addEventListener(evt, () => applyDatePicker("epgMadeOn", "epgDay", "epgMonth", "epgYear")));
+["epgDay","epgMonth","epgYear"].forEach(id => document.getElementById(id).addEventListener("change", () => {
+  if (id !== "epgDay") fillDayOptions("epgDay", "epgMonth", "epgYear");
+  syncPickerFromParts("epgMadeOn", "epgDay", "epgMonth", "epgYear");
+}));
+document.getElementById("w1Occupation").addEventListener("change", () => syncOccOther("w1Occupation"));
+document.getElementById("w2Occupation").addEventListener("change", () => syncOccOther("w2Occupation"));
+document.getElementById("part43Fields").addEventListener("change", e => {
+  const t = e.target;
+  if (!t.matches("input[data-research]")) return;
+  const n = t.dataset.research;
+  if (t.dataset.refuse === "true" && t.checked) {
+    RESEARCH_CIRCS.forEach(([key]) => { if (key !== "refuse") document.getElementById("r" + n + "_" + key).checked = false; });
+  } else if (t.checked) {
+    document.getElementById("r" + n + "_refuse").checked = false;
+  }
+});
+document.getElementById("dob").max = (() => { const now = new Date(); return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0"); })();
+document.getElementById("exportJson").addEventListener("click", exportJson);
+document.getElementById("importJson").addEventListener("click", () => document.getElementById("jsonFile").click());
+document.getElementById("jsonFile").addEventListener("change", e => { const file = e.target.files?.[0]; if (file) importJsonFile(file); e.target.value = ""; });
+document.getElementById("makePdf").addEventListener("click", make);
+const helpPanel = document.getElementById("helpPanel");
+const helpBackdrop = document.getElementById("helpBackdrop");
+function openHelp(){ helpPanel.classList.remove("hidden"); helpBackdrop.classList.remove("hidden"); document.getElementById("helpClose").focus(); }
+function closeHelp(){ helpPanel.classList.add("hidden"); helpBackdrop.classList.add("hidden"); document.getElementById("helpOpen").focus(); }
+document.getElementById("helpOpen").addEventListener("click", openHelp);
+document.getElementById("helpClose").addEventListener("click", closeHelp);
+helpBackdrop.addEventListener("click", closeHelp);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !helpPanel.classList.contains("hidden")) closeHelp(); });
+document.getElementById("clearForm").addEventListener("click", () => {
+  if (!confirm("Clear every field?")) return;
+  restoringForm = true;
+  document.getElementById("ahdForm").reset();
+  document.getElementById("state").value = "WA";
+  document.getElementById("revokePrior").checked = true;
+  document.getElementById("extraLst").innerHTML = "";
+  document.getElementById("otherDecisions").innerHTML = "";
+  document.getElementById("otherDecisions").appendChild(otherDecisionBlock(1));
+  fillDayOptions("day", "month", "year");
+  fillDayOptions("epgDay", "epgMonth", "epgYear");
+  syncOccOther("w1Occupation");
+  syncOccOther("w2Occupation");
+  document.getElementById("reviewBox").classList.add("hidden");
+  sync();
+  restoringForm = false;
+  clearAutosave();
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+document.getElementById("ahdForm").addEventListener("input", scheduleAutosave);
+document.getElementById("ahdForm").addEventListener("change", scheduleAutosave);
+document.getElementById("ahdForm").addEventListener("click", e => { if (e.target.closest("button")) scheduleAutosave(); });
+document.getElementById("autosaveToggle").addEventListener("change", () => {
+  const on = autosaveEnabled();
+  writeAutosavePref(on);
+  if (!on) {
+    clearAutosave();
+    return;
+  }
+  autosaveArmed = true;
+  saveAutosave();
+});
+window.addEventListener("pagehide", saveAutosave);
+document.getElementById("autosaveToggle").checked = readAutosavePref();
+fillDateSelects("month", "year", "day");
+fillDateSelects("epgMonth", "epgYear", "epgDay");
+fillOccupationSelect(document.getElementById("w1Occupation"));
+fillOccupationSelect(document.getElementById("w2Occupation"));
+loadSignFont();
+sync();
+restoreAutosave();
+</script>
+</body>
+</html>

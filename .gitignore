@@ -1,0 +1,14 @@
+config*.php
+!config.example.php
+*.sql
+*.log
+error_log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+data/*
+!data/.htaccess
+Advance_Health_Directive_*.pdf
+Advance_Health_Directive_*.json
