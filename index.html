@@ -406,7 +406,7 @@ button{border:0;border-radius:9px;padding:12px 17px;font:600 14px system-ui;curs
 
 <section class="card">
   <h2>Optional Advance Health Directive Alert Card</h2>
-  <div class="notes"><p>The Alert Card is not part of the prescribed form. Completing it adds extra pages to the PDF so people can find your directive in an emergency.</p></div>
+  <div class="notes"><p>The Alert Card is not part of the prescribed form. Completing it adds one extra page to the PDF so people can find your directive in an emergency.</p></div>
   <label class="choice"><input type="checkbox" id="useAlert"> Include an Alert Card with this PDF</label>
   <div id="alertFields" class="hidden">
     <div class="grid">
@@ -1287,28 +1287,103 @@ async function make(){
 
   if (checked("useAlert")) {
     newPage();
-    section("Advance Health Directive Alert Card");
-    write("ALERT", { size:14, style:"bold" });
-    write("In case of a medical emergency please contact the person below who will have a copy of my Advance Health Directive (AHD).");
+    afterField = false;
+    doc.setFillColor(...headFill);
+    doc.roundedRect(L, y - 1.5, CONTENT, 8.4, 1.6, 1.6, "F");
+    setBody(12, "bold");
+    doc.text("Advance Health Directive Alert Card", L + 3.2, y + 4.2);
+    y += 11.2;
+    setBody(13, "bold");
+    doc.text("ALERT", L, y);
+    y += 5.2;
+    setBody(9.4, "normal");
+    const alertIntro = doc.splitTextToSize("In case of a medical emergency please contact the person below who will have a copy of my Advance Health Directive (AHD).", CONTENT);
+    alertIntro.forEach(lineText => { doc.text(lineText, L, y); y += 4.3; });
+    y += 2.2;
+    const alertGap = 4;
+    const alertCol = (CONTENT - alertGap) / 2;
+    function alertLines(value, width, size){
+      const shown = String(value || "").trim();
+      if (!shown) return { size, lines:[""] };
+      let useSize = size;
+      setBody(useSize, "normal");
+      let lines = doc.splitTextToSize(shown, width - 5.2);
+      while (lines.length > 2 && useSize > 7.4) {
+        useSize -= 0.4;
+        setBody(useSize, "normal");
+        lines = doc.splitTextToSize(shown, width - 5.2);
+      }
+      if (lines.length > 2) {
+        const clipped = lines.slice(0, 2);
+        let last = clipped[1];
+        while (last.length && doc.getTextWidth(last + "…") > width - 5.2) last = last.slice(0, -1);
+        clipped[1] = last + "…";
+        lines = clipped;
+      }
+      return { size:useSize, lines };
+    }
+    function drawAlertField(x, top, width, label, value){
+      setBody(7.3, "normal", mute);
+      const labelLines = doc.splitTextToSize(label, width);
+      labelLines.forEach((lineText, i) => doc.text(lineText, x, top + i * 3.2));
+      const labelH = Math.max(1, labelLines.length) * 3.2;
+      const fitted = alertLines(value, width, 9.4);
+      const boxH = fitted.lines.length > 1 ? 10.8 : 7.3;
+      const boxTop = top + labelH - 0.4;
+      doc.setDrawColor(...line);
+      doc.setFillColor(...fill);
+      doc.setLineWidth(0.28);
+      doc.roundedRect(x, boxTop, width, boxH, 1.2, 1.2, "FD");
+      setBody(fitted.size, "normal", ink);
+      let ty = boxTop + (fitted.lines.length > 1 ? 4.4 : 4.9);
+      fitted.lines.forEach(lineText => {
+        if (lineText) doc.text(lineText, x + 2.4, ty);
+        ty += 4.1;
+      });
+      return boxTop + boxH;
+    }
+    function alertPair(leftLabel, leftValue, rightLabel, rightValue){
+      const top = y;
+      const leftBottom = drawAlertField(L, top, alertCol, leftLabel, leftValue);
+      const rightBottom = drawAlertField(L + alertCol + alertGap, top, alertCol, rightLabel, rightValue);
+      y = Math.max(leftBottom, rightBottom) + 3.5;
+    }
+    function alertField(label, value){
+      y = drawAlertField(L, y, CONTENT, label, value) + 3.5;
+    }
+    function alertTick(text, isChecked){
+      checkBox(L, y, isChecked, false);
+      setBody(9, "normal");
+      doc.text(text, L + 6.1, y);
+      y += 5.4;
+    }
     const first = val("alertFirst") || (val("fullName").split(" ")[0] || "");
     const last = val("alertLast") || val("fullName").split(" ").slice(1).join(" ");
-    fieldPair({ label:"First name", value: first }, { label:"Last name", value: last });
-    field("Date of birth", val("dob"));
-    fieldPair({ label:"Person who will have a copy – first name", value: val("alertCopyFirst") }, { label:"Last name", value: val("alertCopyLast") });
-    fieldPair({ label:"Contact number", value: val("alertCopyPhone") }, { label:"Relationship to me", value: val("alertCopyRel") });
-    field("My AHD is located at", val("alertLocation"));
-    tickRow("My GP is also aware of my AHD and has a copy.", checked("alertGpAware"), false);
-    fieldPair({ label:"GP name", value: val("alertGp") }, { label:"GP tel", value: val("alertGpTel") });
-    fieldPair({ label:"Other copy holder", value: val("alertCopy1Name") }, { label:"Tel", value: val("alertCopy1Tel") });
-    fieldPair({ label:"Other copy holder", value: val("alertCopy2Name") }, { label:"Tel", value: val("alertCopy2Tel") });
-    fieldPair({ label:"Other copy holder", value: val("alertCopy3Name") }, { label:"Tel", value: val("alertCopy3Tel") });
-    field("Usual treating hospital", val("alertHospital"));
-    write("Enduring Power of Guardianship", { style:"bold" });
-    tickRow("Have you appointed an enduring guardian? Yes", radio("epgOption") === "2", false);
-    tickRow("Have you appointed an enduring guardian? No", radio("epgOption") === "1", false);
-    fieldPair({ label:"Enduring guardian name", value: val("epg1Name") }, { label:"Tel", value: val("epg1Phone") });
-    fieldPair({ label:"Joint enduring guardian", value: val("epg2Name") }, { label:"Tel", value: val("epg2Phone") });
-    write("Department of Health T: (08) 9222 2300  E: acp@health.wa.gov.au  W: healthywa.wa.gov.au/AdvanceCarePlanning", { size:8, mute:true });
+    alertPair("First name", first, "Last name", last);
+    alertField("Date of birth", val("dob"));
+    alertPair("Copy holder first name", val("alertCopyFirst"), "Copy holder last name", val("alertCopyLast"));
+    alertPair("Contact number", val("alertCopyPhone"), "Relationship to me", val("alertCopyRel"));
+    alertField("My AHD is located at", val("alertLocation"));
+    alertTick("My GP is also aware of my AHD and has a copy.", checked("alertGpAware"));
+    alertPair("GP name", val("alertGp"), "GP tel", val("alertGpTel"));
+    alertPair("Other copy holder", val("alertCopy1Name"), "Tel", val("alertCopy1Tel"));
+    alertPair("Other copy holder", val("alertCopy2Name"), "Tel", val("alertCopy2Tel"));
+    alertPair("Other copy holder", val("alertCopy3Name"), "Tel", val("alertCopy3Tel"));
+    alertField("Usual treating hospital", val("alertHospital"));
+    setBody(10.5, "bold");
+    doc.text("Enduring Power of Guardianship", L, y + 1.2);
+    y += 5.6;
+    checkBox(L, y, radio("epgOption") === "2", false);
+    setBody(9, "normal");
+    doc.text("Yes", L + 5.4, y);
+    checkBox(L + 18, y, radio("epgOption") === "1", false);
+    doc.text("No", L + 23.4, y);
+    doc.text("Have you appointed an enduring guardian?", L + 34, y);
+    y += 5.6;
+    alertPair("Enduring guardian name", val("epg1Name"), "Tel", val("epg1Phone"));
+    alertPair("Joint enduring guardian", val("epg2Name"), "Tel", val("epg2Phone"));
+    setBody(8, "normal", mute);
+    doc.text("Department of Health T: (08) 9222 2300  E: acp@health.wa.gov.au  W: healthywa.wa.gov.au/AdvanceCarePlanning", L, Math.min(y + 1.4, H - 16));
   }
 
   const total = doc.getNumberOfPages();
